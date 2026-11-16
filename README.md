@@ -4,21 +4,31 @@ Team 7 · Daeun Park, Abrar Zaki, Steven Tin Sui Luo
 
 An Observable Framework app comparing daily and seasonal temperatures for six station pairs using NOAA GSOD observations.
 
+## Project Links
+
+[Project homepage](https://daeunppark.github.io/sun/)
+
+- [Milestone 1](https://daeunppark.github.io/sun/milestone-1)
+- [Milestone 2](https://daeunppark.github.io/sun/milestone-2)
+- [Milestone 3](https://daeunppark.github.io/sun/milestone-3)
+
 ## Run locally
 
-With Node.js 18 or later:
+Requires Node.js 18 or later. From the repository root, run:
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the [Milestone 3 overview](http://localhost:3000/milestone-3) after the preview server starts. The overview and the Milestone 3 sidebar link to all six question pages.
-
-On Q1 and Q2, use **Station pair** to update the sample tables and chart. Expand **View D3 source code** below the chart to read the implementation. The explanation below the code describes what the chart shows.
-
-Run `npm run build` to create the static site in `dist/`.
-
 ## Dataset
 
 This project uses daily observations from NOAA’s [Global Surface Summary of the Day (GSOD) archive](https://www.ncei.noaa.gov/data/global-summary-of-the-day/access/), organized by year. More information about the dataset is available on [Data.gov](https://catalog.data.gov/dataset/global-surface-summary-of-the-day-gsod).
+
+See the [Dataset section of Data & Methods](https://daeunppark.github.io/sun/milestone-3/data-methods#dataset) to download the merged daily observations for all 12 stations.
+
+**TODO**
+
+## AI Disclosure
+
+TODO
