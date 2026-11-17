@@ -30,4 +30,4 @@ We used NOAA’s historical station directory ([isd-history.csv](https://www.nce
 | Reykjavík, Iceland · Caribou, ME | Ocean-moderated winters and prolonged inland cold |
 | Tucson, AZ · New Orleans, LA | Dry desert heat and humid Gulf Coast heat |
 
-See [Data & Methods](./data-methods) for station coverage, data cleaning, and calculation details.
+See [Data & Methods](./data-methods#station-pairs-and-coverage) for coverage and calculation details.

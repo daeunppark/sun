@@ -23,5 +23,5 @@ export default {
   ],
   toc: true,
   pager: false,
-  footer: "Team 7 · NOAA Global Surface Summary of the Day",
+  footer: "Team 7 SUN: Do similar average temperatures hide different weather extremes?",
 };

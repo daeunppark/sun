@@ -30,37 +30,62 @@ Download ${html`<a download="gsod_all_12_stations_1973_2024.csv" href="${await F
 
 ## Station pairs and coverage
 
-For each station, the long-term mean weights each valid daily mean temperature (`TEMP`) equally. A pair meets our working matching criterion if the two means differ by at most 2 °F. All six pairs meet this criterion, with gaps from 0.11 to 0.47 °F. The pair gap appears on both station rows.
+For each station, we weighted each valid daily mean temperature (`TEMP`) equally from January 1, 1973, through December 31, 2024. A pair met the matching rule if its two long-term means differed by at most **2 °F**. All six pairs met the rule, with gaps from **0.1101 to 0.4656 °F**. The gap is shown on both rows for each pair.
+
+Coverage is recorded days divided by the **18,993 calendar days** in the common period. Six stations had complete daily records. Bole International (Addis Ababa) had the lowest coverage, with **13,114 recorded days (69.0%)** and **5,879 days without a record**. Its paired Atlanta station had records on all 18,993 days. Each mean uses the valid observations available for that station within the common period.
 
 ```js
 const baselines = await FileAttachment("../data/q2-pair-baselines.csv").csv();
 ```
 
 ```js
-Inputs.table(baselines, {
+Inputs.table(baselines.map(station => ({
+  ...station,
+  coverage: Number(station.recorded_days) / Number(station.calendar_days)
+})), {
   columns: ["pair_id", "station_name", "station_id", "annual_baseline_f", "baseline_gap_f",
-    "recorded_days", "valid_temp_days", "absent_days"],
+    "recorded_days", "valid_temp_days", "absent_days", "coverage"],
   header: {pair_id: "Pair", station_name: "Station", station_id: "GSOD ID",
     annual_baseline_f: "Mean (°F)", baseline_gap_f: "Pair gap (°F)",
-    recorded_days: "Recorded days", valid_temp_days: "Valid TEMP days", absent_days: "Absent days"},
+    recorded_days: "Recorded days", valid_temp_days: "Valid TEMP days",
+    absent_days: "Absent days", coverage: "Coverage"},
+  format: {coverage: d3.format(".2%")},
   rows: 12,
 })
 ```
 
-The common period contains 18,993 calendar days per station. Bole International has records for 13,114 days (69.0%), compared with 18,993 days at its paired Atlanta station. The two estimates therefore reflect different sets of observed days.
-
 ## Missing observations and aggregation
 
-Blank or non-finite values and the missing-value codes `999.9` and `9999.9` are treated as missing separately for daily maximum (`MAX`), daily minimum (`MIN`), and daily mean temperature (`TEMP`). Valid-day counts reflect usable observations for the measure being summarized. Absent days count dates with no station record.
+Blank or non-finite values and the NOAA missing-value codes `999.9` and `9999.9` are excluded independently for daily maximum (`MAX`), daily minimum (`MIN`), and daily mean temperature (`TEMP`). A date can contribute to one measure even if another field is missing. Absent days count dates with no station record.
 
-- [Q1](#q1) computes quartiles for daily highs and lows separately. Daily ranges use the same day's `MAX` minus `MIN` when both are valid and `MAX` is at least `MIN`.
-- [Q2](#q2) pools valid `TEMP` observations by calendar month across the common period. The x-axis uses January through December for both hemispheres.
+| Measure | Valid-day denominator |
+| --- | --- |
+| Daily highs and hot-day rates | Days with a valid `MAX` |
+| Daily lows and freezing-night rates | Days with a valid `MIN` |
+| Daily temperature range | Days with valid `MAX` and `MIN` and `MAX ≥ MIN` |
+| Monthly and yearly mean-temperature statistics | Days with a valid `TEMP` in the month or year |
+| Yearly temperature fluctuations | Days in the year with both a valid `TEMP` and a valid centered 15-day mean |
+
+The analysis stops on December 31, 2024. Annual comparisons use the same calendar window for all stations. Q5 and Q6 each require at least 300 usable days for a station-year to appear in the chart.
+
+Q3 uses `MAX > 90 °F` and `MIN < 32 °F` to count individual hot days and freezing nights. Q4 includes `MAX = 90 °F` and uses the stricter cold threshold `MIN ≤ −10 °F` to measure the duration of severe episodes. A missing date or a missing value in the field that defines the spell ends that spell. Q4 uses `TEMP` for recovery measurements.
+
+### Measures of temperature contrast
+
+The matching rule above uses the long-term mean. We compare how temperatures vary within each matched pair using the following measures. Each question links to its own summary table and CSV below.
+
+- [Q1](#q1) compares medians and interquartile ranges (`Q3 − Q1`) for daily highs and lows separately. Daily ranges use the same day's `MAX` minus `MIN` when both are valid and `MAX` is at least `MIN`.
+- [Q2](#q2) compares peak timing and seasonal span, the warmest minus the coldest monthly mean. Monthly means pool valid `TEMP` observations for each calendar month.
 - [Q3](#q3-extreme-temperature-frequency) aggregates counts and percentages of extreme heat days (`MAX > 90°F`) and freezing nights (`MIN < 32°F`) across all valid records.
 - [Q4](#q4-extreme-temperature-duration-and-spells) identifies consecutive-day spells of extreme heat (`MAX ≥ 90°F`) and extreme cold (`MIN ≤ -10°F`), computing spell duration, peak temperature, mean/total severity, and post-spell thermal recovery time.
 - [Q5](#q5) takes the highest, average, and lowest daily `TEMP` for each station and calendar year. A station-year with fewer than 300 valid `TEMP` days is treated as missing.
 - [Q6](#q6) takes, for each station and calendar year, the largest absolute difference between a day's `TEMP` and its centered 15-day average. A station-year with fewer than 300 usable days is treated as missing.
 
-Download ${html`<a download="gsod_all_12_stations_1973_2024.csv" href="${await FileAttachment("../data/gsod_all_12_stations_1973_2024.csv").url()}">gsod_all_12_stations_1973_2024.csv</a>`}.
+### Chart scales
+
+- **Q1 and Q2** use a fixed Fahrenheit scale across all six pairs. Q2 keeps January through December in calendar order for both hemispheres.
+- **Q3** uses one day-count scale for both thresholds within each pair. The axis range varies by pair.
+- **Q4** plots both stations on the same date and Fahrenheit axes for the chosen time window. **Q5 and Q6** share a calendar-year axis and a vertical scale within each selected pair.
 
 See [Milestone 2](../milestone-2) for the original dataset documentation. The sections below describe how each question’s summary tables were generated.
 
@@ -166,12 +191,12 @@ Download ${html`<a download="q2-pair-baselines.csv" href="${q2BaselinesDownloadU
 
 #### Methodology & Data Transformations
 
-To evaluate how frequently each location experiences severe thermal stress, we analyzed daily temperature bounds from the merged 12-station NOAA GSOD dataset spanning 1973 through 2024 (${html`<a download="gsod_all_12_stations_1973_2024.csv" href="${await FileAttachment("../data/gsod_all_12_stations_1973_2024.csv").url()}">gsod_all_12_stations_1973_2024.csv</a>`}). The processing and aggregation workflow is implemented in [`scripts/export-q3-extremes.js`](https://github.com/daeunppark/sun/blob/main/scripts/export-q3-extremes.js) (runnable via `npm run export:q3`).
+To evaluate how frequently each location experiences severe thermal stress, we analyzed daily temperature bounds from the merged 12-station NOAA GSOD dataset spanning 1973 through 2024 (${html`<a download="gsod_all_12_stations_1973_2024.csv" href="${await FileAttachment("../data/gsod_all_12_stations_1973_2024.csv").url()}">gsod_all_12_stations_1973_2024.csv</a>`}). Regenerate the table with `npm run export:q3`.
 
 The transformation pipeline performs the following steps:
 
 1. **Streaming Data Ingestion & Field Mapping**: Reads ${html`<a download="gsod_all_12_stations_1973_2024.csv" href="${await FileAttachment("../data/gsod_all_12_stations_1973_2024.csv").url()}">gsod_all_12_stations_1973_2024.csv</a>`} line-by-line using a Node.js streaming interface (`readline`), mapping column headers for station identifiers (`PAIR_ID`, `STATION_ROLE`, `NAME`, `PAIR_THEME`) and daily extreme temperature readings (`MAX`, `MIN`).
-2. **Missing-Value Filtering**: Identifies and excludes invalid, non-finite, and NOAA sentinel missing-value codes (`999.9`). Valid daily record counters (`VALID_MAX_DAYS` and `VALID_MIN_DAYS`) track usable measurements per station.
+2. **Missing-Value Filtering**: Identifies and excludes invalid, non-finite, and NOAA sentinel missing-value codes (`999.9` and `9999.9`). Valid daily record counters (`VALID_MAX_DAYS` and `VALID_MIN_DAYS`) track usable measurements per station.
 3. **Threshold Classification**:
    - **Extremely Hot Days (`HOT_DAYS`)**: Counted for each day where daily maximum temperature strictly exceeds 90 °F (`MAX > 90°F`).
    - **Freezing Nights (`COLD_NIGHTS`)**: Counted for each day where daily minimum temperature strictly drops below 32 °F (`MIN < 32°F`).
@@ -185,20 +210,11 @@ The transformation pipeline performs the following steps:
 #### Sample data table
 
 ```js
-import {pairs, selectStationRows} from "../components/station-pairs.js";
 const extremes = await FileAttachment("../data/q3-extreme-temperatures.csv").csv({typed: true});
 ```
 
 ```js
-const pairQ3 = view(Inputs.select(["All pairs", ...pairs], {value: "All pairs", label: "Station pair"}));
-```
-
-```js
-const selectedQ3 = rows => selectStationRows(rows, baselines, pairQ3);
-```
-
-```js
-view(Inputs.table(selectedQ3(extremes), {
+display(Inputs.table(extremes, {
   columns: [
     "PAIR_ID",
     "STATION_ROLE",
@@ -231,13 +247,13 @@ view(Inputs.table(selectedQ3(extremes), {
 
 Download ${html`<a download="q3-extreme-temperatures.csv" href="${await FileAttachment("../data/q3-extreme-temperatures.csv").url()}">q3-extreme-temperatures.csv</a>`}
 
-Extremely hot days are defined as days where daily maximum temperature exceeds 90 °F (`MAX > 90°F`). Freezing nights are defined as days where daily minimum temperature drops below 32 °F (`MIN < 32°F`). Missing or invalid measurements (`999.9`) are excluded.
+Extremely hot days are defined as days where daily maximum temperature exceeds 90 °F (`MAX > 90°F`). Freezing nights are defined as days where daily minimum temperature drops below 32 °F (`MIN < 32°F`). Blank, non-finite, and sentinel values (`999.9` and `9999.9`) are excluded.
 
 ### Q4: Extreme Temperature Duration & Spells
 
 #### Methodology & Data Transformations
 
-To assess the duration, persistence, and recovery characteristics of extreme events, we analyzed multi-day spells of extreme temperatures across stations. The complete extraction, spell detection algorithm, and metric calculations are implemented in [`scripts/export-q4-spells.js`](https://github.com/daeunppark/sun/blob/main/scripts/export-q4-spells.js) (runnable via `npm run export:q4`).
+To assess the duration, persistence, and recovery characteristics of extreme events, we analyzed multi-day spells of extreme temperatures across stations. Regenerate the tables with `npm run export:q4`.
 
 The transformation pipeline performs the following steps:
 
@@ -270,20 +286,12 @@ const spellSummary = await FileAttachment("../data/q4-spell-summary.csv").csv({t
 const extremeSpells = await FileAttachment("../data/q4-extreme-spells.csv").csv({typed: true});
 ```
 
-```js
-const pairQ4 = view(Inputs.select(pairs, {value: pairs[0], label: "Station pair"}));
-```
-
-```js
-const selectedSummary = selectStationRows(spellSummary, baselines, pairQ4);
-const selectedSpells = selectStationRows(extremeSpells, baselines, pairQ4);
-```
-
 ##### Station Spell Summary
 
 ```js
-view(Inputs.table(selectedSummary, {
+display(Inputs.table(spellSummary, {
   columns: [
+    "PAIR_ID",
     "STATION",
     "EXTREME_TYPE",
     "SPELL_COUNT",
@@ -294,6 +302,7 @@ view(Inputs.table(selectedSummary, {
     "AVG_RECOVERY"
   ],
   header: {
+    PAIR_ID: "Pair",
     STATION: "Location",
     EXTREME_TYPE: "Extreme Type",
     SPELL_COUNT: "Spells",
@@ -303,7 +312,7 @@ view(Inputs.table(selectedSummary, {
     AVG_SEVERITY: "Avg Severity (°F)",
     AVG_RECOVERY: "Avg Recovery (Days)"
   },
-  rows: 4
+  rows: 12
 }))
 ```
 
@@ -314,8 +323,9 @@ An extreme heat spell is defined as consecutive days with daily maximum temperat
 ##### Individual Extreme Spells
 
 ```js
-view(Inputs.table(selectedSpells, {
+display(Inputs.table(extremeSpells, {
   columns: [
+    "PAIR_ID",
     "STATION",
     "EXTREME_TYPE",
     "START_DATE",
@@ -327,6 +337,7 @@ view(Inputs.table(selectedSpells, {
     "RECOVERY_DAYS"
   ],
   header: {
+    PAIR_ID: "Pair",
     STATION: "Location",
     EXTREME_TYPE: "Extreme Type",
     START_DATE: "Start Date",
@@ -365,7 +376,7 @@ We started from the same filtered records as [Q1](#q1). For each station and eac
 
 The Q5 page groups these daily values by station and calendar year. For each station-year, it counts the valid days and takes the highest, average, and lowest daily `TEMP`. A station-year with fewer than 300 valid days is treated as missing: its maximum, average, and minimum are left blank, and the chart shows a gap. This affects 30 of the 624 station-years, all at Bole International (Addis Ababa).
 
-[Python script for the daily table](https://github.com/daeunppark/sun/blob/main/scripts/summarize-temperatures.py#L59-L65) · [JavaScript for the yearly values](https://github.com/daeunppark/sun/blob/main/src/components/yearly-extremes-figure.js#L9-L23)
+[Python script for the daily table](https://github.com/daeunppark/sun/blob/main/scripts/summarize-temperatures.py#L59-L65) · [JavaScript for the yearly values](https://github.com/daeunppark/sun/blob/main/src/components/yearly-extremes-figure.js#L11-L35)
 
 #### Final table
 
@@ -405,7 +416,7 @@ We started from ${html`<a download="daily-temperatures.csv" href="${await FileAt
 
 The Q6 page compares the two tables. For each station and day where both values exist, it takes the absolute difference between the daily `TEMP` and its 15-day average. For each station-year, it keeps the largest of these differences. A station-year with fewer than 300 days where both values exist is treated as missing and shown as a gap. As in Q5, this affects 30 station-years, all at Bole International. Three of them have no such days at all and do not appear in the table; the other 27 appear with a blank deviation.
 
-[Python script for the 15-day averages](https://github.com/daeunppark/sun/blob/main/scripts/summarize-temperatures.py#L67-L74) · [JavaScript for the yearly values](https://github.com/daeunppark/sun/blob/main/src/components/fluctuation-figure.js#L8-L19)
+[Python script for the 15-day averages](https://github.com/daeunppark/sun/blob/main/scripts/summarize-temperatures.py#L67-L74) · [JavaScript for the yearly values](https://github.com/daeunppark/sun/blob/main/src/components/fluctuation-figure.js#L9-L31)
 
 #### Final table
 

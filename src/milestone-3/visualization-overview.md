@@ -67,7 +67,8 @@ toc: false
 </style>
 
 ```js
-import {boxplot, seasonalChart} from "../components/temperature-charts.js";
+import {boxplot} from "../components/boxplot.js";
+import {seasonalChart} from "../components/seasonal-chart.js";
 import {extremesChart} from "../components/extreme-charts.js";
 import {spellTimelineChart} from "../components/spell-charts.js";
 import {spanLabels, spellTimelineData} from "../components/spell-timeline-data.js";
