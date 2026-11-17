@@ -21,7 +21,7 @@ function parseDate(value) {
 }
 
 function cleanTemp(val) {
-  if (val === undefined || val === null || val === "") return null;
+  if (!val?.trim()) return null;
   const n = Number(val);
   return Number.isFinite(n) && n !== 999.9 && n !== 9999.9 && n < 200 ? n : null;
 }

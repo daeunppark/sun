@@ -2,6 +2,8 @@
 
 ${html`<a href="${await FileAttachment("./files/milestone-2-report.pdf").url()}">Open the original report (PDF)</a>`}
 
+[Read Milestone 2 feedback](./m2feedback)
+
 ${html`<a href="${await FileAttachment("./files/Team7.M2.feedback.md.txt").url()}" download="Team7.M2.feedback.md">Download Team 7 feedback (Markdown)</a>`}
 
 ${html`<a href="${await FileAttachment("./files/milestone-2-dataset.zip").url()}" download="milestone-2-dataset.zip">Download the dataset (ZIP)</a>`}

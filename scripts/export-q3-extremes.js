@@ -35,10 +35,8 @@ async function exportExtremes() {
     const station = row[colIndex["NAME"]] || row[colIndex["STATION"]];
     const theme = row[colIndex["PAIR_THEME"]];
 
-    const maxRaw = row[colIndex["MAX"]];
-    const minRaw = row[colIndex["MIN"]];
-    const max = maxRaw !== undefined && maxRaw !== "" ? Number(maxRaw) : NaN;
-    const min = minRaw !== undefined && minRaw !== "" ? Number(minRaw) : NaN;
+    const max = parseTemperature(row[colIndex["MAX"]]);
+    const min = parseTemperature(row[colIndex["MIN"]]);
 
     if (pair == null || !role) continue;
 
@@ -63,13 +61,13 @@ async function exportExtremes() {
     }
 
     // Extremely hot days (MAX > 90°F)
-    if (Number.isFinite(max) && max !== 999.9) {
+    if (max !== null) {
       s.validMax++;
       if (max > 90) s.hot++;
     }
 
     // Freezing nights (MIN < 32°F)
-    if (Number.isFinite(min) && min !== 999.9) {
+    if (min !== null) {
       s.validMin++;
       if (min < 32) s.cold++;
     }
@@ -128,6 +126,14 @@ async function exportExtremes() {
 
   fs.writeFileSync(outputPath, csvRows.join("\n") + "\n", "utf8");
   console.log(`Saved ${extreme_data_preview.length} rows to ${outputPath}`);
+}
+
+function parseTemperature(value) {
+  if (!value?.trim()) return null;
+  const temperature = Number(value);
+  return Number.isFinite(temperature) && temperature !== 999.9 && temperature !== 9999.9
+    ? temperature
+    : null;
 }
 
 function parseCSVLine(text) {

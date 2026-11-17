@@ -1,13 +1,13 @@
 PAIR_ID,PAIR_THEME,STATION_ROLE,STATION,HOT_DAYS,COLD_NIGHTS,VALID_MAX_DAYS,VALID_MIN_DAYS,HOT_DAY_PERCENT,COLD_NIGHT_PERCENT
-1,Temperate Coastal Maritime Fog Belt vs. Continental Severe Seasons,Station A,"ARCATA EUREKA AIRPORT, CA US",8,787,18981,18981,0.04,4.15
-1,Temperate Coastal Maritime Fog Belt vs. Continental Severe Seasons,Station B,"DES MOINES INTERNATIONAL AIRPORT, IA US",1415,6735,18993,18993,7.45,35.46
-2,Coastal California Maritime vs. Midwestern Four-Season Extremes,Station A,"SAN FRANCISCO INTERNATIONAL AIRPORT, CA US",267,34,18993,18993,1.41,0.18
-2,Coastal California Maritime vs. Midwestern Four-Season Extremes,Station B,"ST LOUIS LAMBERT INTERNATIONAL AIRPORT, MO US",2599,4581,18993,18993,13.68,24.12
+1,Temperate Coastal Maritime Fog Belt vs. Continental Severe Seasons,Station A,"ARCATA EUREKA AIRPORT, CA US",6,787,18979,18978,0.03,4.15
+1,Temperate Coastal Maritime Fog Belt vs. Continental Severe Seasons,Station B,"DES MOINES INTERNATIONAL AIRPORT, IA US",1403,6735,18981,18992,7.39,35.46
+2,Coastal California Maritime vs. Midwestern Four-Season Extremes,Station A,"SAN FRANCISCO INTERNATIONAL AIRPORT, CA US",266,34,18992,18991,1.4,0.18
+2,Coastal California Maritime vs. Midwestern Four-Season Extremes,Station B,"ST LOUIS LAMBERT INTERNATIONAL AIRPORT, MO US",2591,4581,18985,18991,13.65,24.12
 3,Northern vs. Southern Hemisphere Seasonal Phase Inversion,Station A,"SEATTLE TACOMA AIRPORT, WA US",235,1422,18993,18993,1.24,7.49
-3,Northern vs. Southern Hemisphere Seasonal Phase Inversion,Station B,"CHRISTCHURCH INTERNATIONAL, NZ",118,1994,18933,18933,0.62,10.53
-4,"Equatorial Highland ""Eternal Spring"" vs. Subtropical Four Seasons",Station A,"BOLE INTERNATIONAL, ET",8,0,13114,13114,0.06,0
-4,"Equatorial Highland ""Eternal Spring"" vs. Subtropical Four Seasons",Station B,"ATLANTA HARTSFIELD JACKSON INTERNATIONAL AIRPORT, GA US",2239,2145,18993,18993,11.79,11.29
-5,Subpolar Oceanic Moderation vs. Continental Subarctic Severe Winter,Station A,"REYKJAVIK, IC",6,6164,18911,18911,0.03,32.59
-5,Subpolar Oceanic Moderation vs. Continental Subarctic Severe Winter,Station B,"CARIBOU WEATHER FORECAST OFFICE, ME US",118,9299,18993,18993,0.62,48.96
-6,Arid Subtropical Desert vs. Humid Subtropical Gulf Delta,Station A,"TUCSON INTERNATIONAL AIRPORT, AZ US",8167,639,18989,18989,43.01,3.37
-6,Arid Subtropical Desert vs. Humid Subtropical Gulf Delta,Station B,"NEW ORLEANS AIRPORT, LA US",3975,439,18992,18992,20.93,2.31
+3,Northern vs. Southern Hemisphere Seasonal Phase Inversion,Station B,"CHRISTCHURCH INTERNATIONAL, NZ",62,1994,18877,18919,0.33,10.54
+4,"Equatorial Highland ""Eternal Spring"" vs. Subtropical Four Seasons",Station A,"BOLE INTERNATIONAL, ET",1,0,13107,13109,0.01,0
+4,"Equatorial Highland ""Eternal Spring"" vs. Subtropical Four Seasons",Station B,"ATLANTA HARTSFIELD JACKSON INTERNATIONAL AIRPORT, GA US",2238,2145,18992,18993,11.78,11.29
+5,Subpolar Oceanic Moderation vs. Continental Subarctic Severe Winter,Station A,"REYKJAVIK, IC",0,6164,18905,18906,0,32.6
+5,Subpolar Oceanic Moderation vs. Continental Subarctic Severe Winter,Station B,"CARIBOU WEATHER FORECAST OFFICE, ME US",111,9299,18986,18992,0.58,48.96
+6,Arid Subtropical Desert vs. Humid Subtropical Gulf Delta,Station A,"TUCSON INTERNATIONAL AIRPORT, AZ US",8166,639,18988,18989,43.01,3.37
+6,Arid Subtropical Desert vs. Humid Subtropical Gulf Delta,Station B,"NEW ORLEANS AIRPORT, LA US",3974,439,18991,18991,20.93,2.31
