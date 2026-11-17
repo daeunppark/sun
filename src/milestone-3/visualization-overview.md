@@ -33,6 +33,29 @@ toc: false
     cursor: pointer;
   }
 
+  @media (min-width: 1001px) and (hover: hover) and (pointer: fine) {
+    .overview-charts .card {
+      position: relative;
+      transition: transform 160ms ease;
+      transform-origin: var(--zoom-x, center) var(--zoom-y, top);
+    }
+
+    .overview-charts .card:nth-child(3n + 1) { --zoom-x: left; }
+    .overview-charts .card:nth-child(3n) { --zoom-x: right; }
+    .overview-charts .card:nth-child(n + 4) { --zoom-y: bottom; }
+
+    .overview-charts .card:hover,
+    .overview-charts .card:focus-within {
+      z-index: 1;
+      transform: scale(2);
+      box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .overview-charts .card { transition: none; }
+  }
+
   @media (max-width: 1000px) {
     .overview-charts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }

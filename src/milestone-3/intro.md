@@ -19,7 +19,7 @@ We compare six pairs of weather stations using daily observations from the [NOAA
 
 ## Station Pairs & Climate Contrasts
 
-We used [NOAA’s historical station directory](https://www.ncei.noaa.gov/pub/data/noaa/isd-history.csv) (`isd-history.csv`) to identify candidate stations.
+We used NOAA’s historical station directory ([isd-history.csv](https://www.ncei.noaa.gov/pub/data/noaa/isd-history.csv)) to identify candidate stations.
 
 | Station pair | Climate contrast |
 | --- | --- |

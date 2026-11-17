@@ -1,5 +1,13 @@
 # Data & Methods
 
+<style>
+  #observablehq-main :not(pre) > code {
+    background-color: color-mix(in srgb, currentColor 10%, transparent);
+    border-radius: 3px;
+    padding: 0.1em 0.3em;
+  }
+</style>
+
 ## Dataset
 
 This project uses daily observations from [NOAA Global Surface Summary of the Day (GSOD) archive](https://www.ncei.noaa.gov/data/global-summary-of-the-day/access/), organized by year. More information about the dataset is available on [Data.gov](https://catalog.data.gov/dataset/global-surface-summary-of-the-day-gsod).
@@ -11,7 +19,7 @@ We use daily NOAA Global Surface Summary of the Day (GSOD) observations for 12 s
 To construct our unified 12-station dataset (${html`<a download="gsod_all_12_stations_1973_2024.csv" href="${await FileAttachment("../data/gsod_all_12_stations_1973_2024.csv").url()}">gsod_all_12_stations_1973_2024.csv</a>`}, comprising 221,878 daily observations spanning 1973 through 2024), we extracted and processed station records from [NOAA's Global Surface Summary of the Day (GSOD) archive](https://www.ncei.noaa.gov/data/global-summary-of-the-day/access/) through the following steps:
 
 1. **Candidate Station Selection**: We screened NOAA's global station directory ([isd-history.csv](https://www.ncei.noaa.gov/pub/data/noaa/isd-history.csv), containing over 9,000 worldwide stations) to isolate candidate observatories with near-unbroken daily observation histories from January 1973 onward, focusing on high-reliability airport weather stations and national observatories. From these candidates, we paired stations that share nearly identical long-term annual mean temperatures (differing by at most 2 °F) but exhibit distinct climate drivers (such as coastal maritime moderation vs. continental extremes, seasonal phase inversion, elevation buffers, and desert aridity).
-2. **Chronological Consolidation**: For each of the 12 selected stations, the available annual GSOD files (1973 through 2024) were downloaded and concatenated chronologically into single station-level CSV records, which were then merged into one multi-station dataset.
+2. **Chronological Consolidation**: For each of the 12 selected stations, the ${html`<a download="noaa-gsod-12-stations-1973-2024.zip" href="${await FileAttachment("../files/noaa-gsod-12-stations-1973-2024.zip").url()}">available annual GSOD files, 1973–2024 (ZIP)</a>`} were downloaded and concatenated chronologically into single station-level CSV records, which were then merged into one multi-station dataset.
 3. **Schema Harmonization**: Column headers and data fields were aligned and standardized across all 12 stations and 52 calendar years. The original NOAA measurement units (Fahrenheit for temperatures) and sentinel missing-data flags (`999.9` and `9999.9`) were preserved intact so that downstream analyses could explicitly handle missing measurements without distortion.
 4. **Structural Augmentation (Pair Metadata Tags)**: To streamline paired comparisons and filtering across research questions without requiring recurring lookup joins, three metadata columns were tagged directly onto every daily record:
    - `PAIR_ID`: Numeric identifier indicating which of the six matched pairs the station belongs to (`1` through `6`).
@@ -22,7 +30,7 @@ Download ${html`<a download="gsod_all_12_stations_1973_2024.csv" href="${await F
 
 ## Station pairs and coverage
 
-For each station, the long-term mean weights each valid daily mean temperature (TEMP) equally. A pair meets our working matching criterion if the two means differ by at most 2 °F. All six pairs meet this criterion, with gaps from 0.11 to 0.47 °F. The pair gap appears on both station rows.
+For each station, the long-term mean weights each valid daily mean temperature (`TEMP`) equally. A pair meets our working matching criterion if the two means differ by at most 2 °F. All six pairs meet this criterion, with gaps from 0.11 to 0.47 °F. The pair gap appears on both station rows.
 
 ```js
 const baselines = await FileAttachment("../data/q2-pair-baselines.csv").csv();
@@ -43,18 +51,20 @@ The common period contains 18,993 calendar days per station. Bole International 
 
 ## Missing observations and aggregation
 
-Blank or non-finite values and the missing-value codes `999.9` and `9999.9` are treated as missing separately for daily maximum (MAX), daily minimum (MIN), and daily mean temperature (TEMP). Valid-day counts reflect usable observations for the measure being summarized. Absent days count dates with no station record.
+Blank or non-finite values and the missing-value codes `999.9` and `9999.9` are treated as missing separately for daily maximum (`MAX`), daily minimum (`MIN`), and daily mean temperature (`TEMP`). Valid-day counts reflect usable observations for the measure being summarized. Absent days count dates with no station record.
 
-- [Q1](#q1) computes quartiles for daily highs and lows separately. Daily ranges use the same day's MAX minus MIN when both are valid and MAX is at least MIN.
-- [Q2](#q2) pools valid TEMP observations by calendar month across the common period. The x-axis uses January through December for both hemispheres.
+- [Q1](#q1) computes quartiles for daily highs and lows separately. Daily ranges use the same day's `MAX` minus `MIN` when both are valid and `MAX` is at least `MIN`.
+- [Q2](#q2) pools valid `TEMP` observations by calendar month across the common period. The x-axis uses January through December for both hemispheres.
 - [Q3](#q3-extreme-temperature-frequency) aggregates counts and percentages of extreme heat days (`MAX > 90°F`) and freezing nights (`MIN < 32°F`) across all valid records.
 - [Q4](#q4-extreme-temperature-duration-and-spells) identifies consecutive-day spells of extreme heat (`MAX ≥ 90°F`) and extreme cold (`MIN ≤ -10°F`), computing spell duration, peak temperature, mean/total severity, and post-spell thermal recovery time.
-- [Q5](#q5) takes the highest, average, and lowest daily TEMP for each station and calendar year. A station-year with fewer than 300 valid TEMP days is treated as missing.
-- [Q6](#q6) takes, for each station and calendar year, the largest absolute difference between a day's TEMP and its centered 15-day average. A station-year with fewer than 300 usable days is treated as missing.
+- [Q5](#q5) takes the highest, average, and lowest daily `TEMP` for each station and calendar year. A station-year with fewer than 300 valid `TEMP` days is treated as missing.
+- [Q6](#q6) takes, for each station and calendar year, the largest absolute difference between a day's `TEMP` and its centered 15-day average. A station-year with fewer than 300 usable days is treated as missing.
 
 Download ${html`<a download="gsod_all_12_stations_1973_2024.csv" href="${await FileAttachment("../data/gsod_all_12_stations_1973_2024.csv").url()}">gsod_all_12_stations_1973_2024.csv</a>`}.
 
 See [Milestone 2](../milestone-2) for the original dataset documentation. The sections below describe how each question’s summary tables were generated.
+
+---
 
 ## Question Methods & Data Tables
 
@@ -170,7 +180,7 @@ The transformation pipeline performs the following steps:
    - `COLD_NIGHT_PERCENT` = `100 * COLD_NIGHTS / VALID_MIN_DAYS` (rounded to 2 decimal places)
 5. **Output Generation**: Exports the summarized station table to ${html`<a download="q3-extreme-temperatures.csv" href="${await FileAttachment("../data/q3-extreme-temperatures.csv").url()}">q3-extreme-temperatures.csv</a>`}, sorted by station pair and role.
 
-**Relevant transformation file:** [`scripts/export-q3-extremes.js`](https://github.com/daeunppark/sun/blob/main/scripts/export-q3-extremes.js)
+[JavaScript for extreme temperature counts](https://github.com/daeunppark/sun/blob/main/scripts/export-q3-extremes.js)
 
 #### Sample data table
 
@@ -251,7 +261,7 @@ The transformation pipeline performs the following steps:
      - ${html`<a download="q4-extreme-spells.csv" href="${await FileAttachment("../data/q4-extreme-spells.csv").url()}">q4-extreme-spells.csv</a>`}: Detailed event-level records for all 3,495 identified spells.
      - ${html`<a download="q4-daily-temperatures.csv" href="${await FileAttachment("../data/q4-daily-temperatures.csv").url()}">q4-daily-temperatures.csv</a>`}: Cleaned daily mean temperatures formatted for the interactive timeline visualization's multi-scale temporal windowing (day, week, month, season, year).
 
-**Relevant transformation file:** [`scripts/export-q4-spells.js`](https://github.com/daeunppark/sun/blob/main/scripts/export-q4-spells.js)
+[JavaScript for extreme spell detection and summaries](https://github.com/daeunppark/sun/blob/main/scripts/export-q4-spells.js)
 
 #### Sample data tables
 
@@ -351,7 +361,7 @@ function tableDownload(name, headers, rows) {
 
 ### Q5: Extreme Trends
 
-We started from the same filtered records as [Q1](#q1). For each station and each day from January 1, 1973 through December 31, 2024, we took the daily mean temperature (`TEMP`), leaving the value blank when the station has no record that day or its `TEMP` is missing. We wrote one row per day and one column per station, named by its GSOD ID, to `daily-temperatures.csv`, for 18,993 rows in total.
+We started from the same filtered records as [Q1](#q1). For each station and each day from January 1, 1973 through December 31, 2024, we took the daily mean temperature (`TEMP`), leaving the value blank when the station has no record that day or its `TEMP` is missing. We wrote one row per day and one column per station, named by its GSOD ID, to ${html`<a download="daily-temperatures.csv" href="${await FileAttachment("../data/daily-temperatures.csv").url()}">daily-temperatures.csv</a>`}, for 18,993 rows in total.
 
 The Q5 page groups these daily values by station and calendar year. For each station-year, it counts the valid days and takes the highest, average, and lowest daily `TEMP`. A station-year with fewer than 300 valid days is treated as missing: its maximum, average, and minimum are left blank, and the chart shows a gap. This affects 30 of the 624 station-years, all at Bole International (Addis Ababa).
 
@@ -381,8 +391,9 @@ display(Inputs.table(q5Rows, {
 }));
 ```
 
-- Download ${tableDownload("q5-yearly-temperatures.csv", q5Headers, q5Rows)}
-- Download ${html`<a download="daily-temperatures.csv" href="${await FileAttachment("../data/daily-temperatures.csv").url()}">daily-temperatures.csv</a>`}
+Download ${tableDownload("q5-yearly-temperatures.csv", q5Headers, q5Rows)}
+
+Download ${html`<a download="daily-temperatures.csv" href="${await FileAttachment("../data/daily-temperatures.csv").url()}">daily-temperatures.csv</a>`}
 
 <span id="q6"></span>
 
@@ -390,7 +401,7 @@ display(Inputs.table(q5Rows, {
 
 How has day-to-day temperature fluctuation changed over time at locations with similar average temperatures?
 
-We started from `daily-temperatures.csv` (see [Q5](#q5)). For each station and day, we averaged the valid `TEMP` values in a centered 15-day window: the day itself and the 7 days on each side. Near January 1, 1973 and December 31, 2024, the window is cut off at the edge of the period. If fewer than 8 days in the window have a valid `TEMP`, the average is left blank. We wrote the averages, rounded to four decimals, to `q6-15day-average-temperatures.csv`, which has the same layout as the daily table.
+We started from ${html`<a download="daily-temperatures.csv" href="${await FileAttachment("../data/daily-temperatures.csv").url()}">daily-temperatures.csv</a>`} (see [Q5](#q5)). For each station and day, we averaged the valid `TEMP` values in a centered 15-day window: the day itself and the 7 days on each side. Near January 1, 1973 and December 31, 2024, the window is cut off at the edge of the period. If fewer than 8 days in the window have a valid `TEMP`, the average is left blank. We wrote the averages, rounded to four decimals, to ${html`<a download="q6-15day-average-temperatures.csv" href="${await FileAttachment("../data/q6-15day-average-temperatures.csv").url()}">q6-15day-average-temperatures.csv</a>`}, which has the same layout as the daily table.
 
 The Q6 page compares the two tables. For each station and day where both values exist, it takes the absolute difference between the daily `TEMP` and its 15-day average. For each station-year, it keeps the largest of these differences. A station-year with fewer than 300 days where both values exist is treated as missing and shown as a gap. As in Q5, this affects 30 station-years, all at Bole International. Three of them have no such days at all and do not appear in the table; the other 27 appear with a blank deviation.
 
@@ -418,5 +429,6 @@ display(Inputs.table(q6Rows, {
 }));
 ```
 
-- Download ${tableDownload("q6-yearly-largest-deviation.csv", q6Headers, q6Rows)}
-- Download ${html`<a download="q6-15day-average-temperatures.csv" href="${await FileAttachment("../data/q6-15day-average-temperatures.csv").url()}">q6-15day-average-temperatures.csv</a>`}
+Download ${tableDownload("q6-yearly-largest-deviation.csv", q6Headers, q6Rows)}
+
+Download ${html`<a download="q6-15day-average-temperatures.csv" href="${await FileAttachment("../data/q6-15day-average-temperatures.csv").url()}">q6-15day-average-temperatures.csv</a>`}
