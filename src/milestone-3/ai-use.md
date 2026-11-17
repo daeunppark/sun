@@ -1,4 +1,4 @@
-# AI Use
+# AI Disclosure
 
 **Daeun Park** used OpenAI Codex (GPT-6.1 Sol) to help implement the Q1 and Q2 visualizations from her sketches and specifications, organize the Observable Framework app, and draft the methods and disclosure pages. Codex also helped refactor shared chart code, checked data consistency, and verified the local build. Daeun supplied the visualization sketches and project materials and directed the implementation and revisions.
 

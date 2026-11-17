@@ -19,4 +19,4 @@ Do similar average temperatures hide different extremes? We compare six weather 
 
 All six question pages have D3 charts, source code, and explanations. Use the station pair selector to compare locations with similar long-term average temperatures.
 
-[AI Use](./milestone-3/ai-use)
+[AI Disclosure](./milestone-3/ai-use)
