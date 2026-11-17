@@ -22,7 +22,7 @@ Across our analysis, we investigate:
 
 ## Station Pairs & Climate Contrasts
 
-Candidate stations were selected from over 9,000 global observatories in NOAA's historical directory (`isd-history.csv`), focusing on high-reliability airport weather stations with continuous 50-year observation records. Each pair represents a distinct climatic dynamic:
+Candidate stations were selected from over 9,000 global observatories in NOAA's historical directory ([isd-history.csv](https://www.ncei.noaa.gov/pub/data/noaa/isd-history.csv)), focusing on high-reliability airport weather stations with continuous 50-year observation records. Each pair represents a distinct climatic dynamic:
 
 ### Pair 1: Maritime Moderation vs. Continental Extremes (~51 °F)
 - **Arcata, CA (Station A):** A coastal Mediterranean fog belt climate moderated by the cold California Current, featuring narrow diurnal ranges and minimal seasonal variation.

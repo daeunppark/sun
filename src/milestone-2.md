@@ -24,7 +24,7 @@ Do similar average temperatures hide different extremes?
 
 ### Station Selection
 
-Stations were chosen to investigate the limitations of using mean temperature as a standalone climate metric. The main goal was to illustrate how two locations can share nearly identical daily mean temperatures across years while actually experiencing vastly different weather extremes, seasonal amplitudes, and daily variability. First, candidate stations were chosen isolated from the over 9,000 worldwide stations in NOAA's station master directory (isd-history.csv). In order to be considered, stations needed to have unbroken daily records from January 1973 through August 2025, and be high reliability observatories or international airport stations. After the candidates were determined, we then chose specific stations to be in pairs based on similar averages with differing conditions:
+Stations were chosen to investigate the limitations of using mean temperature as a standalone climate metric. The main goal was to illustrate how two locations can share nearly identical daily mean temperatures across years while actually experiencing vastly different weather extremes, seasonal amplitudes, and daily variability. First, candidate stations were chosen isolated from the over 9,000 worldwide stations in NOAA's station master directory ([isd-history.csv](https://www.ncei.noaa.gov/pub/data/noaa/isd-history.csv)). In order to be considered, stations needed to have unbroken daily records from January 1973 through August 2025, and be high reliability observatories or international airport stations. After the candidates were determined, we then chose specific stations to be in pairs based on similar averages with differing conditions:
 
 - Maritime Moderation vs. Continental Extremes
   - Arcata, CA vs. Des Moines, IA
@@ -61,9 +61,9 @@ Stations were chosen to investigate the limitations of using mean temperature as
 
 Once the yearly files were downloaded, each station's 53 annual files were concatenated chronologically into a one station-level CSV file. These individual datasets were then merged into two core data files:
 
-- gsod_10_stations_1973_2025.csv
+- ${html`<a download="gsod_10_stations_1973_2025.csv" href="${await FileAttachment("./data/gsod_10_stations_1973_2025.csv").url()}">gsod_10_stations_1973_2025.csv</a>`}
   - All records from the first 10 stations (Pairs 1 to 5), totaling 186,275 rows
-- gsod_all_12_stations_1973_2025.csv
+- ${html`<a download="gsod_all_12_stations_1973_2025.csv" href="${await FileAttachment("./data/gsod_all_12_stations_1973_2025.csv").url()}">gsod_all_12_stations_1973_2025.csv</a>`}
   - An extended record covering all 12 stations (including the final Tucson, AZ vs. New Orleans, LA pair), totaling 224,732 rows
 
 The data itself was not transformed, left in the original NOAA units, with original missing data markers (such as 999.9). The only transformations applied were to the structure of the data:
@@ -82,7 +82,7 @@ The data itself was not transformed, left in the original NOAA units, with origi
 ### Data Table
 
 
-To create the sample dataset in gsod_all_12_stations_sample.csv, we took a stratified sample of five rows per station across the 53-year period (at the 5%, 25%, 50%, 75%, and 95% points of each station's timeline). This produced a balanced, 60-row file that represents all 12 stations, capturing conditions across the whole timeframe
+To create the sample dataset in ${html`<a download="gsod_all_12_stations_sample.csv" href="${await FileAttachment("./data/gsod_all_12_stations_sample.csv").url()}">gsod_all_12_stations_sample.csv</a>`}, we took a stratified sample of five rows per station across the 53-year period (at the 5%, 25%, 50%, 75%, and 95% points of each station's timeline). This produced a balanced, 60-row file that represents all 12 stations, capturing conditions across the whole timeframe
 
 See the original PDF for the sample table.
 
