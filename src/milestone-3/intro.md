@@ -2,52 +2,32 @@
 
 **Team SUN (Team 7)** · Daeun Park, Abrar Zaki, and Steven Tin Sui Luo
 
-> **Anchor Question:** *Do similar average temperatures hide different weather extremes?*
+> **Anchor question** — *Do similar average temperatures hide different weather extremes?*
 
 ## Project Overview
 
-Annual mean temperature is one of the most widely cited climate statistics, yet relying on it alone can be deeply misleading. Two locations on opposite sides of the globe can share nearly identical multi-decade average temperatures while experiencing fundamentally different climates: one may enjoy year-round maritime stability, while the other endures scorching summer heatwaves, sub-zero winter blizzards, or wide day-to-night temperature swings.
+We compare six pairs of weather stations using daily observations from the [NOAA GSOD archive](https://www.ncei.noaa.gov/data/global-summary-of-the-day/access/) from 1973 through 2024. Within each pair, long-term average temperatures differ by less than 0.5 °F. The pairs let us compare how temperature ranges, seasonal patterns, and extremes vary across climates with similar averages.
 
-This project investigates the limitations of mean temperature as a standalone climate indicator. Using daily observation records from the NOAA Global Surface Summary of the Day (GSOD) archive spanning **1973 through 2024** (over 50 continuous years per station), we compare **six carefully matched pairs of weather stations**. Each pair shares nearly the same long-term average temperature (differing by less than 0.5 °F), but represents contrasting geographical and climatic environments.
+## Research Questions
 
-Across our analysis, we investigate:
-- **[Q1: Temperature Distributions](./q1)** — How daily high, low, and diurnal temperature ranges spread across locations.
-- **[Q2: Seasonal Patterns](./q2)** — How monthly seasonal temperature amplitudes contrast despite identical annual averages.
-- **[Q3: Extreme Frequency](./q3)** — How often each station records extreme heat days (>90 °F) or freezing nights (<32 °F).
-- **[Q4: Extreme Duration](./q4)** — How long multi-day heatwaves and severe cold snaps persist, and how rapidly temperatures recover.
-- **[Q5: Extreme Trends](./q5)** — How extreme temperature patterns have evolved across the five-decade observation window.
-- **[Q6: Seasonal Transitions](./q6)** — How stations differ in the timing, rate, and volatility of temperature fluctuations.
-
----
+- **[Q1: Temperature Distributions](./q1)** — How do daily high and low temperature distributions differ?
+- **[Q2: Seasonal Patterns](./q2)** — How do monthly temperature patterns differ?
+- **[Q3: Extreme Frequency](./q3)** — How often do days exceed 90 °F or nights drop below 32 °F?
+- **[Q4: Extreme Duration](./q4)** — How long do heat and cold spells last, and how quickly do temperatures recover?
+- **[Q5: Extreme Trends](./q5)** — How have annual highs, averages, and lows of daily mean temperatures changed?
+- **[Q6: Temperature Fluctuations](./q6)** — How has day-to-day temperature fluctuation changed over time at locations with similar average temperatures?
 
 ## Station Pairs & Climate Contrasts
 
-Candidate stations were selected from over 9,000 global observatories in NOAA's historical directory ([isd-history.csv](https://www.ncei.noaa.gov/pub/data/noaa/isd-history.csv)), focusing on high-reliability airport weather stations with continuous 50-year observation records. Each pair represents a distinct climatic dynamic:
+We used [NOAA’s historical station directory](https://www.ncei.noaa.gov/pub/data/noaa/isd-history.csv) (`isd-history.csv`) to identify candidate stations.
 
-### Pair 1: Maritime Moderation vs. Continental Extremes (~51 °F)
-- **Arcata, CA (Station A):** A coastal Mediterranean fog belt climate moderated by the cold California Current, featuring narrow diurnal ranges and minimal seasonal variation.
-- **Des Moines, IA (Station B):** A humid continental climate situated in the central North American landmass, subject to severe sub-zero winter cold and intense summer heatwaves.
+| Station pair | Climate contrast |
+| --- | --- |
+| Arcata, CA · Des Moines, IA | Coastal moderation and continental heat and cold |
+| San Francisco, CA · St. Louis, MO | Coastal Mediterranean climate and stronger inland seasons |
+| Seattle, WA · Christchurch, New Zealand | Maritime climates with opposite seasonal cycles |
+| Addis Ababa, Ethiopia · Atlanta, GA | Mild equatorial highlands and humid subtropical seasons |
+| Reykjavík, Iceland · Caribou, ME | Ocean-moderated winters and prolonged inland cold |
+| Tucson, AZ · New Orleans, LA | Dry desert heat and humid Gulf Coast heat |
 
-### Pair 2: Coastal Mediterranean vs. Midwestern Four-Season Extremes (~57 °F)
-- **San Francisco, CA (Station A):** A coastal Mediterranean environment with cool, damp summers, mild maritime winters, and modest annual swings.
-- **St. Louis, MO (Station B):** A continental humid subtropical climate with four pronounced seasons, high summer humidity, and frequent winter freezes.
-
-### Pair 3: Northern vs. Southern Hemisphere Seasonal Phase Inversion (~52 °F)
-- **Seattle, WA (Station A):** A temperate maritime climate in the Pacific Northwest with cool, wet winters and warm, dry summers.
-- **Christchurch, New Zealand (Station B):** A temperate oceanic climate in the Southern Hemisphere. Both stations experience similar thermal moderation, but their seasonal cycles are inverted by six months.
-
-### Pair 4: Equatorial Highland "Eternal Spring" vs. Subtropical Four Seasons (~62 °F)
-- **Addis Ababa, Ethiopia (Station A):** An equatorial highland climate at ~7,700 feet elevation, providing a mild, steady "eternal spring" with almost zero seasonal temperature variation.
-- **Atlanta, GA (Station B):** A humid subtropical climate characterized by hot, humid summers, distinct winter cold snaps, and wide seasonal amplitude.
-
-### Pair 5: Subpolar Oceanic Moderation vs. Continental Subarctic Severe Winter (~41 °F)
-- **Reykjavík, Iceland (Station A):** A subpolar oceanic climate strongly moderated by the North Atlantic Current, keeping winters relatively mild despite its high latitude.
-- **Caribou, ME (Station B):** An interior continental subarctic climate experiencing prolonged, brutal winter freezes with frequent temperatures below -10 °F.
-
-### Pair 6: Arid Subtropical Desert vs. Humid Subtropical Gulf Delta (~70 °F)
-- **Tucson, AZ (Station A):** An arid Sonoran Desert climate characterized by intense solar heating, very high daily maximum temperatures, dry air, and large day-to-night swings.
-- **New Orleans, LA (Station B):** A humid subtropical delta climate with abundant moisture from the Gulf of Mexico, moderating daytime peaks but keeping overnight lows warm and humid.
-
----
-
-For technical details on data cleaning, missing observation handling, station pairing metrics, and data transformations, visit the **[Data & Methods](./data-methods)** page.
+See [Data & Methods](./data-methods) for station coverage, data cleaning, and calculation details.

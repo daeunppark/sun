@@ -2,11 +2,9 @@
 
 ## Dataset
 
-This project uses daily observations from NOAA’s [Global Surface Summary of the Day (GSOD) archive](https://www.ncei.noaa.gov/data/global-summary-of-the-day/access/), organized by year. More information about the dataset is available on [Data.gov](https://catalog.data.gov/dataset/global-surface-summary-of-the-day-gsod).
+This project uses daily observations from [NOAA Global Surface Summary of the Day (GSOD) archive](https://www.ncei.noaa.gov/data/global-summary-of-the-day/access/), organized by year. More information about the dataset is available on [Data.gov](https://catalog.data.gov/dataset/global-surface-summary-of-the-day-gsod).
 
-We use daily NOAA Global Surface Summary of the Day (GSOD) observations for 12 stations grouped into six pairs. The analysis covers January 1, 1973 through December 31, 2024. The merged CSV uses the same calendar window for every station.
-
-The ${html`<a download="noaa-gsod-12-stations-1973-2024.zip" href="${await FileAttachment("../files/noaa-gsod-12-stations-1973-2024.zip").url()}">NOAA GSOD source files, 1973–2024 (ZIP)</a>`} include 623 original NOAA GSOD station-year CSVs for the 12 study stations. The included manifest lists the source URL for each file and records the one unavailable file, `1973/63450099999.csv`.
+We use daily NOAA Global Surface Summary of the Day (GSOD) observations for 12 stations grouped into six pairs. The analysis covers January 1, 1973 through December 31, 2024. ${html`<a download="gsod_all_12_stations_1973_2024.csv" href="${await FileAttachment("../data/gsod_all_12_stations_1973_2024.csv").url()}">gsod_all_12_stations_1973_2024.csv</a>`} uses the same calendar window for every station.
 
 ### Raw Data Compilation & Augmentation
 
@@ -54,13 +52,17 @@ Blank or non-finite values and the missing-value codes `999.9` and `9999.9` are 
 - [Q5](#q5) takes the highest, average, and lowest daily TEMP for each station and calendar year. A station-year with fewer than 300 valid TEMP days is treated as missing.
 - [Q6](#q6) takes, for each station and calendar year, the largest absolute difference between a day's TEMP and its centered 15-day average. A station-year with fewer than 300 usable days is treated as missing.
 
-The [Milestone 2 page](../milestone-2) includes the merged source dataset. The repository's README documents how to regenerate the summary tables.
+Download ${html`<a download="gsod_all_12_stations_1973_2024.csv" href="${await FileAttachment("../data/gsod_all_12_stations_1973_2024.csv").url()}">gsod_all_12_stations_1973_2024.csv</a>`}.
 
----
+See [Milestone 2](../milestone-2) for the original dataset documentation. The sections below describe how each question’s summary tables were generated.
 
-### Q1
+## Question Methods & Data Tables
 
-We started with the merged dataset, which has one row per station per day. We used `STATION` and `DATE` to group records by station and identify each observation day. For each station, we excluded blank values and NOAA missing-value codes (`999.9` and `9999.9`) separately for daily highs (`MAX`) and lows (`MIN`). We calculated the daily range as `MAX − MIN` on dates when both values were valid and the high was at least as large as the low.
+<span id="q1"></span>
+
+### Q1: Temperature Distributions
+
+We started with ${html`<a download="gsod_all_12_stations_1973_2024.csv" href="${await FileAttachment("../data/gsod_all_12_stations_1973_2024.csv").url()}">gsod_all_12_stations_1973_2024.csv</a>`}, which has one row per station per day. We used `STATION` and `DATE` to group records by station and identify each observation day. For each station, we excluded blank values and NOAA missing-value codes (`999.9` and `9999.9`) separately for daily highs (`MAX`) and lows (`MIN`). We calculated the daily range as `MAX − MIN` on dates when both values were valid and the high was at least as large as the low.
 
 For each station, we counted the valid days and calculated the 25th percentile, median, and 75th percentile for daily highs, daily lows, and daily ranges. We wrote one row per station and measure to ${html`<a download="q1-temperature-distributions.csv" href="${await FileAttachment("../data/q1-temperature-distributions.csv").url()}">q1-temperature-distributions.csv</a>`}, for 36 rows in total.
 
@@ -93,13 +95,13 @@ display(Inputs.table(q1Data, {
 }));
 ```
 
-${html`<a download="q1-temperature-distributions.csv" href="${q1DownloadUrl}">Download q1-temperature-distributions.csv</a>`}
+Download ${html`<a download="q1-temperature-distributions.csv" href="${q1DownloadUrl}">q1-temperature-distributions.csv</a>`}
 
----
+<span id="q2"></span>
 
-### Q2
+### Q2: Seasonal Patterns
 
-We started with the merged dataset and kept daily records from 1973 through 2024. We excluded blank and missing-value codes from daily mean temperatures before grouping valid observations (`TEMP`) by station and calendar month. Each monthly mean uses all valid daily observations for that month across the period. We also calculated each station’s long-term mean from all valid daily observations, the difference between its warmest and coldest monthly means, and the difference between long-term means within each pair. We saved 144 station-month rows to ${html`<a download="q2-monthly-temperatures.csv" href="${await FileAttachment("../data/q2-monthly-temperatures.csv").url()}">q2-monthly-temperatures.csv</a>`} and 12 station summary rows to ${html`<a download="q2-pair-baselines.csv" href="${await FileAttachment("../data/q2-pair-baselines.csv").url()}">q2-pair-baselines.csv</a>`}.
+We started with ${html`<a download="gsod_all_12_stations_1973_2024.csv" href="${await FileAttachment("../data/gsod_all_12_stations_1973_2024.csv").url()}">gsod_all_12_stations_1973_2024.csv</a>`} and kept daily records from 1973 through 2024. We excluded blank and missing-value codes from daily mean temperatures before grouping valid observations (`TEMP`) by station and calendar month. Each monthly mean uses all valid daily observations for that month across the period. We also calculated each station’s long-term mean from all valid daily observations, the difference between its warmest and coldest monthly means, and the difference between long-term means within each pair. We saved 144 station-month rows to ${html`<a download="q2-monthly-temperatures.csv" href="${await FileAttachment("../data/q2-monthly-temperatures.csv").url()}">q2-monthly-temperatures.csv</a>`} and 12 station summary rows to ${html`<a download="q2-pair-baselines.csv" href="${await FileAttachment("../data/q2-pair-baselines.csv").url()}">q2-pair-baselines.csv</a>`}.
 
 [Python script for Q2](https://github.com/daeunppark/sun/blob/main/scripts/summarize-temperatures.py#L97-L125)
 
@@ -125,7 +127,7 @@ display(Inputs.table(q2Monthly, {
 }));
 ```
 
-${html`<a download="q2-monthly-temperatures.csv" href="${q2MonthlyDownloadUrl}">Download q2-monthly-temperatures.csv</a>`}
+Download ${html`<a download="q2-monthly-temperatures.csv" href="${q2MonthlyDownloadUrl}">q2-monthly-temperatures.csv</a>`}
 
 ##### Station and pair summary
 
@@ -148,18 +150,17 @@ display(Inputs.table(q2Baselines, {
 }));
 ```
 
-${html`<a download="q2-pair-baselines.csv" href="${q2BaselinesDownloadUrl}">Download q2-pair-baselines.csv</a>`}
+Download ${html`<a download="q2-pair-baselines.csv" href="${q2BaselinesDownloadUrl}">q2-pair-baselines.csv</a>`}
 
----
+### Q3: Extreme Temperature Frequency
 
-## Q3: Extreme Temperature Frequency
-
-### Methodology & Data Transformations
+#### Methodology & Data Transformations
 
 To evaluate how frequently each location experiences severe thermal stress, we analyzed daily temperature bounds from the merged 12-station NOAA GSOD dataset spanning 1973 through 2024 (${html`<a download="gsod_all_12_stations_1973_2024.csv" href="${await FileAttachment("../data/gsod_all_12_stations_1973_2024.csv").url()}">gsod_all_12_stations_1973_2024.csv</a>`}). The processing and aggregation workflow is implemented in [`scripts/export-q3-extremes.js`](https://github.com/daeunppark/sun/blob/main/scripts/export-q3-extremes.js) (runnable via `npm run export:q3`).
 
 The transformation pipeline performs the following steps:
-1. **Streaming Data Ingestion & Field Mapping**: Reads the merged dataset line-by-line using a Node.js streaming interface (`readline`), mapping column headers for station identifiers (`PAIR_ID`, `STATION_ROLE`, `NAME`, `PAIR_THEME`) and daily extreme temperature readings (`MAX`, `MIN`).
+
+1. **Streaming Data Ingestion & Field Mapping**: Reads ${html`<a download="gsod_all_12_stations_1973_2024.csv" href="${await FileAttachment("../data/gsod_all_12_stations_1973_2024.csv").url()}">gsod_all_12_stations_1973_2024.csv</a>`} line-by-line using a Node.js streaming interface (`readline`), mapping column headers for station identifiers (`PAIR_ID`, `STATION_ROLE`, `NAME`, `PAIR_THEME`) and daily extreme temperature readings (`MAX`, `MIN`).
 2. **Missing-Value Filtering**: Identifies and excludes invalid, non-finite, and NOAA sentinel missing-value codes (`999.9`). Valid daily record counters (`VALID_MAX_DAYS` and `VALID_MIN_DAYS`) track usable measurements per station.
 3. **Threshold Classification**:
    - **Extremely Hot Days (`HOT_DAYS`)**: Counted for each day where daily maximum temperature strictly exceeds 90 °F (`MAX > 90°F`).
@@ -171,7 +172,7 @@ The transformation pipeline performs the following steps:
 
 **Relevant transformation file:** [`scripts/export-q3-extremes.js`](https://github.com/daeunppark/sun/blob/main/scripts/export-q3-extremes.js)
 
-### Q3 Sample Data Table
+#### Sample data table
 
 ```js
 import {pairs, selectStationRows} from "../components/station-pairs.js";
@@ -218,19 +219,18 @@ view(Inputs.table(selectedQ3(extremes), {
 }))
 ```
 
-${html`<a download="q3-extreme-temperatures.csv" href="${await FileAttachment("../data/q3-extreme-temperatures.csv").url()}">Download Full Data Table (CSV)</a>`}
+Download ${html`<a download="q3-extreme-temperatures.csv" href="${await FileAttachment("../data/q3-extreme-temperatures.csv").url()}">q3-extreme-temperatures.csv</a>`}
 
 Extremely hot days are defined as days where daily maximum temperature exceeds 90 °F (`MAX > 90°F`). Freezing nights are defined as days where daily minimum temperature drops below 32 °F (`MIN < 32°F`). Missing or invalid measurements (`999.9`) are excluded.
 
----
+### Q4: Extreme Temperature Duration & Spells
 
-## Q4: Extreme Temperature Duration & Spells
-
-### Methodology & Data Transformations
+#### Methodology & Data Transformations
 
 To assess the duration, persistence, and recovery characteristics of extreme events, we analyzed multi-day spells of extreme temperatures across stations. The complete extraction, spell detection algorithm, and metric calculations are implemented in [`scripts/export-q4-spells.js`](https://github.com/daeunppark/sun/blob/main/scripts/export-q4-spells.js) (runnable via `npm run export:q4`).
 
 The transformation pipeline performs the following steps:
+
 1. **Cleaning and Chronological Ordering**: Parses daily dates into standardized UTC timestamps, filters missing and sentinel values (`999.9`, `9999.9`, non-numeric, or ≥ 200) for daily mean (`TEMP`), maximum (`MAX`), and minimum (`MIN`) temperatures, and sorts records chronologically per station.
 2. **Consecutive Run / Spell Detection**:
    - **Extreme Heat Spell**: An unbroken sequence of consecutive calendar days where daily maximum temperature reaches or exceeds 90 °F (`MAX ≥ 90°F`).
@@ -253,7 +253,7 @@ The transformation pipeline performs the following steps:
 
 **Relevant transformation file:** [`scripts/export-q4-spells.js`](https://github.com/daeunppark/sun/blob/main/scripts/export-q4-spells.js)
 
-### Q4 Sample Data Tables
+#### Sample data tables
 
 ```js
 const spellSummary = await FileAttachment("../data/q4-spell-summary.csv").csv({typed: true});
@@ -269,7 +269,7 @@ const selectedSummary = selectStationRows(spellSummary, baselines, pairQ4);
 const selectedSpells = selectStationRows(extremeSpells, baselines, pairQ4);
 ```
 
-#### Station Spell Summary
+##### Station Spell Summary
 
 ```js
 view(Inputs.table(selectedSummary, {
@@ -297,11 +297,11 @@ view(Inputs.table(selectedSummary, {
 }))
 ```
 
-${html`<a download="q4-spell-summary.csv" href="${await FileAttachment("../data/q4-spell-summary.csv").url()}">Download Station Spell Summary (CSV)</a>`}
+Download ${html`<a download="q4-spell-summary.csv" href="${await FileAttachment("../data/q4-spell-summary.csv").url()}">q4-spell-summary.csv</a>`}
 
 An extreme heat spell is defined as consecutive days with daily maximum temperature reaching or exceeding 90 °F (`MAX ≥ 90°F`). An extreme cold spell is defined as consecutive days with daily minimum temperature falling to or below -10 °F (`MIN ≤ -10°F`). Recovery measures the days until daily temperature returns to within 2 °F of the pre-spell 7-day baseline.
 
-#### Individual Extreme Spells
+##### Individual Extreme Spells
 
 ```js
 view(Inputs.table(selectedSpells, {
@@ -331,7 +331,7 @@ view(Inputs.table(selectedSpells, {
 }))
 ```
 
-${html`<a download="q4-extreme-spells.csv" href="${await FileAttachment("../data/q4-extreme-spells.csv").url()}">Download Full Extreme Spells Dataset (CSV)</a>`}
+Download ${html`<a download="q4-extreme-spells.csv" href="${await FileAttachment("../data/q4-extreme-spells.csv").url()}">q4-extreme-spells.csv</a>`}
 
 ```js
 import {yearlyExtremes} from "../components/yearly-extremes-figure.js";
@@ -343,11 +343,13 @@ const round2 = value => value === null ? null : +value.toFixed(2);
 function tableDownload(name, headers, rows) {
   const columns = Object.keys(headers);
   const csv = d3.csvFormatRows([Object.values(headers), ...rows.map(row => columns.map(column => row[column] ?? ""))]);
-  return html`<a download="${name}" href="${"data:text/csv;charset=utf-8," + encodeURIComponent(csv)}">Download ${name}</a>`;
+  return html`<a download="${name}" href="${"data:text/csv;charset=utf-8," + encodeURIComponent(csv)}">${name}</a>`;
 }
 ```
 
-## Q5
+<span id="q5"></span>
+
+### Q5: Extreme Trends
 
 We started from the same filtered records as [Q1](#q1). For each station and each day from January 1, 1973 through December 31, 2024, we took the daily mean temperature (`TEMP`), leaving the value blank when the station has no record that day or its `TEMP` is missing. We wrote one row per day and one column per station, named by its GSOD ID, to `daily-temperatures.csv`, for 18,993 rows in total.
 
@@ -379,9 +381,14 @@ display(Inputs.table(q5Rows, {
 }));
 ```
 
-${tableDownload("q5-yearly-temperatures.csv", q5Headers, q5Rows)} · ${html`<a download="daily-temperatures.csv" href="${await FileAttachment("../data/daily-temperatures.csv").url()}">Download daily-temperatures.csv</a>`}
+- Download ${tableDownload("q5-yearly-temperatures.csv", q5Headers, q5Rows)}
+- Download ${html`<a download="daily-temperatures.csv" href="${await FileAttachment("../data/daily-temperatures.csv").url()}">daily-temperatures.csv</a>`}
 
-## Q6
+<span id="q6"></span>
+
+### Q6: Temperature Fluctuations
+
+How has day-to-day temperature fluctuation changed over time at locations with similar average temperatures?
 
 We started from `daily-temperatures.csv` (see [Q5](#q5)). For each station and day, we averaged the valid `TEMP` values in a centered 15-day window: the day itself and the 7 days on each side. Near January 1, 1973 and December 31, 2024, the window is cut off at the edge of the period. If fewer than 8 days in the window have a valid `TEMP`, the average is left blank. We wrote the averages, rounded to four decimals, to `q6-15day-average-temperatures.csv`, which has the same layout as the daily table.
 
@@ -411,4 +418,5 @@ display(Inputs.table(q6Rows, {
 }));
 ```
 
-${tableDownload("q6-yearly-largest-deviation.csv", q6Headers, q6Rows)} · ${html`<a download="q6-15day-average-temperatures.csv" href="${await FileAttachment("../data/q6-15day-average-temperatures.csv").url()}">Download q6-15day-average-temperatures.csv</a>`}
+- Download ${tableDownload("q6-yearly-largest-deviation.csv", q6Headers, q6Rows)}
+- Download ${html`<a download="q6-15day-average-temperatures.csv" href="${await FileAttachment("../data/q6-15day-average-temperatures.csv").url()}">q6-15day-average-temperatures.csv</a>`}
