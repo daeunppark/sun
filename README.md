@@ -33,7 +33,7 @@ This project uses daily observations from NOAA’s [Global Surface Summary of th
 
 ## AI Disclosure
 
-- **Daeun Park** — OpenAI Codex (GPT-6.1 Sol) for Q1–Q2 visualizations, Observable Framework setup, documentation, and build verification.
+- **Daeun Park** — OpenAI Codex (GPT-6.1 Sol) for Q1–Q2 visualization review and project-wide support with Observable Framework, documentation, and build verification.
 - **Abrar Zaki** — OpenAI ChatGPT (GPT-6.1 Sol) for Q3–Q4 data preparation and interactive chart features.
 - **Steven Tin Sui Luo** — Anthropic Claude Code (Claude Fable 5.2) for Q5–Q6 data processing and D3 chart implementation.
 
