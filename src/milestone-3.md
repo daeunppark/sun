@@ -13,8 +13,9 @@ Do similar average temperatures hide different extremes? We compare six weather 
 3. [Extreme Frequency](./milestone-3/q3) asks how often the stations have very hot days or freezing nights.
 4. [Extreme Duration](./milestone-3/q4) asks how long temperature extremes last at each station.
 5. [Extreme Trends](./milestone-3/q5) asks how extremes and differences between station averages have changed over time.
-6. [Seasonal Transitions](./milestone-3/q6) asks how stations differ in their transitions between seasons.
+6. ~~Seasonal transitions~~ [Temperature Fluctuations](./milestone-3/q6) asks how day-to-day temperature fluctuation has changed over time at each station.
+    - Q6 has changed from studying the seasonal transitions between pairs to studying the temperature fluctuations between pairs to avoid overlapping with Q2. 
 
-Q1–Q4 have interactive D3 charts, source code, and explanations. Q5–Q6 currently contain the research questions and section headings.
+Q1–Q4 have interactive D3 charts, source code, and explanations. Q5 and Q6 have static D3 charts, source code, and explanations.
 
 [AI Use](./milestone-3/ai-use)
