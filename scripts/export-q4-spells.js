@@ -4,7 +4,7 @@ import path from "node:path";
 import {fileURLToPath} from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const inputPath = path.resolve(__dirname, "../src/data/gsod_all_12_stations_1973_2025.csv");
+const inputPath = path.resolve(__dirname, "../src/data/gsod_all_12_stations_1973_2024.csv");
 const spellsPath = path.resolve(__dirname, "../src/data/q4-extreme-spells.csv");
 const summaryPath = path.resolve(__dirname, "../src/data/q4-spell-summary.csv");
 const dailyPath = path.resolve(__dirname, "../src/data/q4-daily-temperatures.csv");

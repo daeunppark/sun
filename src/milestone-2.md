@@ -63,8 +63,8 @@ Once the yearly files were downloaded, each station's 53 annual files were conca
 
 - ${html`<a download="gsod_10_stations_1973_2025.csv" href="${await FileAttachment("./data/gsod_10_stations_1973_2025.csv").url()}">gsod_10_stations_1973_2025.csv</a>`}
   - All records from the first 10 stations (Pairs 1 to 5), totaling 186,275 rows
-- ${html`<a download="gsod_all_12_stations_1973_2025.csv" href="${await FileAttachment("./data/gsod_all_12_stations_1973_2025.csv").url()}">gsod_all_12_stations_1973_2025.csv</a>`}
-  - An extended record covering all 12 stations (including the final Tucson, AZ vs. New Orleans, LA pair), totaling 224,732 rows
+- ${html`<a download="gsod_all_12_stations_1973_2024.csv" href="${await FileAttachment("./data/gsod_all_12_stations_1973_2024.csv").url()}">gsod_all_12_stations_1973_2024.csv</a>`}
+  - An extended record covering all 12 stations (including the final Tucson, AZ vs. New Orleans, LA pair), covering 1973 through 2024 and totaling 221,878 rows
 
 The data itself was not transformed, left in the original NOAA units, with original missing data markers (such as 999.9). The only transformations applied were to the structure of the data:
 

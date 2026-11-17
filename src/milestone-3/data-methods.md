@@ -4,23 +4,23 @@
 
 This project uses daily observations from NOAA’s [Global Surface Summary of the Day (GSOD) archive](https://www.ncei.noaa.gov/data/global-summary-of-the-day/access/), organized by year. More information about the dataset is available on [Data.gov](https://catalog.data.gov/dataset/global-surface-summary-of-the-day-gsod).
 
-We use daily NOAA Global Surface Summary of the Day (GSOD) observations for 12 stations grouped into six pairs. The analysis covers January 1, 1973 through December 31, 2024. The merged CSV also contains part of 2025, which we excluded to use the same complete calendar years for every station.
+We use daily NOAA Global Surface Summary of the Day (GSOD) observations for 12 stations grouped into six pairs. The analysis covers January 1, 1973 through December 31, 2024. The merged CSV uses the same calendar window for every station.
 
-${html`<a download="noaa-gsod-12-stations-1973-2024.zip" href="${await FileAttachment("../files/noaa-gsod-12-stations-1973-2024.zip").url()}">The ZIP</a>`} contains 623 original NOAA GSOD station-year CSVs for the 12 study stations, covering 1973 through 2024. The included manifest lists the source URL for each file and records the one unavailable file, `1973/63450099999.csv`.
+The ${html`<a download="noaa-gsod-12-stations-1973-2024.zip" href="${await FileAttachment("../files/noaa-gsod-12-stations-1973-2024.zip").url()}">NOAA GSOD source files, 1973–2024 (ZIP)</a>`} include 623 original NOAA GSOD station-year CSVs for the 12 study stations. The included manifest lists the source URL for each file and records the one unavailable file, `1973/63450099999.csv`.
 
 ### Raw Data Compilation & Augmentation
 
-To construct our unified 12-station dataset (${html`<a download="gsod_all_12_stations_1973_2025.csv" href="${await FileAttachment("../data/gsod_all_12_stations_1973_2025.csv").url()}">gsod_all_12_stations_1973_2025.csv</a>`}, comprising 224,732 daily observations spanning 1973 through 2025), we extracted and processed station records from [NOAA's Global Surface Summary of the Day (GSOD) archive](https://www.ncei.noaa.gov/data/global-summary-of-the-day/access/) through the following steps:
+To construct our unified 12-station dataset (${html`<a download="gsod_all_12_stations_1973_2024.csv" href="${await FileAttachment("../data/gsod_all_12_stations_1973_2024.csv").url()}">gsod_all_12_stations_1973_2024.csv</a>`}, comprising 221,878 daily observations spanning 1973 through 2024), we extracted and processed station records from [NOAA's Global Surface Summary of the Day (GSOD) archive](https://www.ncei.noaa.gov/data/global-summary-of-the-day/access/) through the following steps:
 
 1. **Candidate Station Selection**: We screened NOAA's global station directory ([isd-history.csv](https://www.ncei.noaa.gov/pub/data/noaa/isd-history.csv), containing over 9,000 worldwide stations) to isolate candidate observatories with near-unbroken daily observation histories from January 1973 onward, focusing on high-reliability airport weather stations and national observatories. From these candidates, we paired stations that share nearly identical long-term annual mean temperatures (differing by at most 2 °F) but exhibit distinct climate drivers (such as coastal maritime moderation vs. continental extremes, seasonal phase inversion, elevation buffers, and desert aridity).
-2. **Chronological Consolidation**: For each of the 12 selected stations, 53 individual annual GSOD files (1973 through 2025) were downloaded and concatenated chronologically into single station-level CSV records, which were then merged into one multi-station dataset.
-3. **Schema Harmonization**: Column headers and data fields were aligned and standardized across all 12 stations and 53 observation years. The original NOAA measurement units (Fahrenheit for temperatures) and sentinel missing-data flags (`999.9` and `9999.9`) were preserved intact so that downstream analyses could explicitly handle missing measurements without distortion.
+2. **Chronological Consolidation**: For each of the 12 selected stations, the available annual GSOD files (1973 through 2024) were downloaded and concatenated chronologically into single station-level CSV records, which were then merged into one multi-station dataset.
+3. **Schema Harmonization**: Column headers and data fields were aligned and standardized across all 12 stations and 52 calendar years. The original NOAA measurement units (Fahrenheit for temperatures) and sentinel missing-data flags (`999.9` and `9999.9`) were preserved intact so that downstream analyses could explicitly handle missing measurements without distortion.
 4. **Structural Augmentation (Pair Metadata Tags)**: To streamline paired comparisons and filtering across research questions without requiring recurring lookup joins, three metadata columns were tagged directly onto every daily record:
    - `PAIR_ID`: Numeric identifier indicating which of the six matched pairs the station belongs to (`1` through `6`).
    - `PAIR_THEME`: Descriptive label for the climate contrast being evaluated (e.g., *Temperate Coastal Maritime Fog Belt vs. Continental Severe Seasons*).
    - `STATION_ROLE`: Categorical assignment (`Station A` vs. `Station B`) to consistently differentiate the baseline/maritime station from the comparison/continental station across visual encodings.
 
-Download ${html`<a download="gsod_all_12_stations_1973_2025.csv" href="${await FileAttachment("../data/gsod_all_12_stations_1973_2025.csv").url()}">gsod_all_12_stations_1973_2025.csv</a>`}
+Download ${html`<a download="gsod_all_12_stations_1973_2024.csv" href="${await FileAttachment("../data/gsod_all_12_stations_1973_2024.csv").url()}">gsod_all_12_stations_1973_2024.csv</a>`}
 
 ## Station pairs and coverage
 
@@ -60,7 +60,7 @@ The [Milestone 2 page](../milestone-2) includes the merged source dataset. The r
 
 ### Q1
 
-We started with the merged dataset, which has one row per station per day. We used `STATION` and `DATE` to group records by station and identify each observation day, then kept only records from 1973 through 2024 because 2025 is incomplete. For each station, we excluded blank values and NOAA missing-value codes (`999.9` and `9999.9`) separately for daily highs (`MAX`) and lows (`MIN`). We calculated the daily range as `MAX − MIN` on dates when both values were valid and the high was at least as large as the low.
+We started with the merged dataset, which has one row per station per day. We used `STATION` and `DATE` to group records by station and identify each observation day. For each station, we excluded blank values and NOAA missing-value codes (`999.9` and `9999.9`) separately for daily highs (`MAX`) and lows (`MIN`). We calculated the daily range as `MAX − MIN` on dates when both values were valid and the high was at least as large as the low.
 
 For each station, we counted the valid days and calculated the 25th percentile, median, and 75th percentile for daily highs, daily lows, and daily ranges. We wrote one row per station and measure to ${html`<a download="q1-temperature-distributions.csv" href="${await FileAttachment("../data/q1-temperature-distributions.csv").url()}">q1-temperature-distributions.csv</a>`}, for 36 rows in total.
 
@@ -156,7 +156,7 @@ ${html`<a download="q2-pair-baselines.csv" href="${q2BaselinesDownloadUrl}">Down
 
 ### Methodology & Data Transformations
 
-To evaluate how frequently each location experiences severe thermal stress, we analyzed daily temperature bounds from the merged 12-station NOAA GSOD dataset spanning 1973 through 2025 (${html`<a download="gsod_all_12_stations_1973_2025.csv" href="${await FileAttachment("../data/gsod_all_12_stations_1973_2025.csv").url()}">gsod_all_12_stations_1973_2025.csv</a>`}). The processing and aggregation workflow is implemented in [`scripts/export-q3-extremes.js`](https://github.com/daeunppark/sun/blob/main/scripts/export-q3-extremes.js) (runnable via `npm run export:q3`).
+To evaluate how frequently each location experiences severe thermal stress, we analyzed daily temperature bounds from the merged 12-station NOAA GSOD dataset spanning 1973 through 2024 (${html`<a download="gsod_all_12_stations_1973_2024.csv" href="${await FileAttachment("../data/gsod_all_12_stations_1973_2024.csv").url()}">gsod_all_12_stations_1973_2024.csv</a>`}). The processing and aggregation workflow is implemented in [`scripts/export-q3-extremes.js`](https://github.com/daeunppark/sun/blob/main/scripts/export-q3-extremes.js) (runnable via `npm run export:q3`).
 
 The transformation pipeline performs the following steps:
 1. **Streaming Data Ingestion & Field Mapping**: Reads the merged dataset line-by-line using a Node.js streaming interface (`readline`), mapping column headers for station identifiers (`PAIR_ID`, `STATION_ROLE`, `NAME`, `PAIR_THEME`) and daily extreme temperature readings (`MAX`, `MIN`).
@@ -164,7 +164,7 @@ The transformation pipeline performs the following steps:
 3. **Threshold Classification**:
    - **Extremely Hot Days (`HOT_DAYS`)**: Counted for each day where daily maximum temperature strictly exceeds 90 °F (`MAX > 90°F`).
    - **Freezing Nights (`COLD_NIGHTS`)**: Counted for each day where daily minimum temperature strictly drops below 32 °F (`MIN < 32°F`).
-4. **Coverage-Adjusted Percentage Normalization**: Because stations have differing numbers of operational recording days across the multi-decade window (e.g., Addis Ababa Bole International has 13,349 valid observation days compared to 19,232 days for most US stations), the script computes normalized percentages:
+4. **Coverage-Adjusted Percentage Normalization**: Because stations have differing numbers of operational recording days across the multi-decade window (e.g., Addis Ababa Bole International has 13,114 valid observation days compared to 18,993 days for most US stations), the script computes normalized percentages:
    - `HOT_DAY_PERCENT` = `100 * HOT_DAYS / VALID_MAX_DAYS` (rounded to 2 decimal places)
    - `COLD_NIGHT_PERCENT` = `100 * COLD_NIGHTS / VALID_MIN_DAYS` (rounded to 2 decimal places)
 5. **Output Generation**: Exports the summarized station table to ${html`<a download="q3-extreme-temperatures.csv" href="${await FileAttachment("../data/q3-extreme-temperatures.csv").url()}">q3-extreme-temperatures.csv</a>`}, sorted by station pair and role.
@@ -248,7 +248,7 @@ The transformation pipeline performs the following steps:
    - Computes station summary statistics by extreme event type (spell count, total extreme days, average duration, longest spell, average severity, and average recovery days).
    - Exports three distinct data artifacts:
      - ${html`<a download="q4-spell-summary.csv" href="${await FileAttachment("../data/q4-spell-summary.csv").url()}">q4-spell-summary.csv</a>`}: Summary metrics per station and extreme event type (24 rows).
-     - ${html`<a download="q4-extreme-spells.csv" href="${await FileAttachment("../data/q4-extreme-spells.csv").url()}">q4-extreme-spells.csv</a>`}: Detailed event-level records for all 3,536 identified spells.
+     - ${html`<a download="q4-extreme-spells.csv" href="${await FileAttachment("../data/q4-extreme-spells.csv").url()}">q4-extreme-spells.csv</a>`}: Detailed event-level records for all 3,495 identified spells.
      - ${html`<a download="q4-daily-temperatures.csv" href="${await FileAttachment("../data/q4-daily-temperatures.csv").url()}">q4-daily-temperatures.csv</a>`}: Cleaned daily mean temperatures formatted for the interactive timeline visualization's multi-scale temporal windowing (day, week, month, season, year).
 
 **Relevant transformation file:** [`scripts/export-q4-spells.js`](https://github.com/daeunppark/sun/blob/main/scripts/export-q4-spells.js)
