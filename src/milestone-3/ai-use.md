@@ -1,12 +1,7 @@
 # AI Use
 
-For Milestone 3, the team supplied the research questions, milestone materials, feedback, and NOAA-derived dataset.
+**Daeun Park** used OpenAI Codex (GPT-6.1 Sol) to help implement the Q1 and Q2 visualizations from her sketches and specifications, prepare derived tables, organize the Observable Framework app, and draft the methods and disclosure pages. Codex also helped refactor shared chart code, checked data consistency, and verified the local build. Daeun supplied the visualization sketches and project materials and directed the implementation and revisions.
 
-**Daeun:** </br>
-OpenAI Codex assisted with interpreting the feedback, preparing the summary tables, drafting and implementing the Q1 and Q2 visualizations, organizing the site, and drafting the methods and disclosure pages. Codex also ran data consistency checks and verified the local site build.
+**Abrar Zaki** used OpenAI ChatGPT (GPT-6.1 Sol) for targeted help with preparing data for Q3 and Q4, wiring Q3’s station-pair selector to the chart, and implementing Q4’s timeline controls and spell shading. ChatGPT also helped adapt the JavaScript and Markdown to Observable Framework and troubleshoot integration issues. Abrar directed the Q3 and Q4 work and used ChatGPT for these specific implementation tasks.
 
-**Abrar:** </br>
-For questions 3 and 4, ChatGPT was used to help with augmenting the data, and with figuring out how to create some aspects of the visualizations. Namely, in question 3, figuring out how to set up the station pair selector and its interactions with the plot, and in question 4, setting up all of the different adjustments, shading for spells, and general formatting. ChatGPT was also used to help properly format the code to match the existing structure of the Framework project, figure out how to properly bridge the Javascript and Mardown files, and general fixes
-
-**Steven:** </br>
-Anthropic's Claude Code was responsible for the code implementations for Q5/6 after it was given exact specifications for data processing and d3 figure design details. Q5/6's analysis section was written entirely by hand without any AI assistance.
+**Steven Tin Sui Luo** used Anthropic Claude Code to implement the data processing and D3 charts for Q5 and Q6. Steven supplied the detailed processing and chart specifications and wrote the Q5 and Q6 analyses himself. Claude Code generated the implementation from those specifications. **Model reference** — [Claude Fable 5.2](https://www.anthropic.com/claude-fable-and-mythos-5-2). The exact model used for this work is unconfirmed.
