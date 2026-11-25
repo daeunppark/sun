@@ -2,7 +2,7 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "clean": "rimraf src/.observablehq/cache",
+    "clean": "node --input-type=module -e \"import {rmSync} from 'node:fs'; rmSync('src/.observablehq/cache', {recursive:true, force:true})\"",
     "export:q3": "node scripts/export-q3-extremes.js",
     "export:q4": "node scripts/export-q4-spells.js",
     "build": "observable build",
@@ -13,10 +13,19 @@
   "dependencies": {
     "@observablehq/framework": "^1.13.4"
   },
-  "devDependencies": {
-    "rimraf": "^5.0.5"
-  },
   "engines": {
-    "node": ">=18"
+    "node": "^22.22.2 || >=24.15.0"
+  },
+  "overrides": {
+    "@observablehq/framework": {
+      "glob": "^14.0.2",
+      "esbuild": "^0.28.2",
+      "@rollup/plugin-commonjs": "^29.0.3",
+      "jsdom": "28.1.0"
+    }
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "fsevents@2.3.3": true
   }
 }
