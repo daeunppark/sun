@@ -16,7 +16,7 @@ An Observable Framework app comparing daily and seasonal temperatures for six st
 
 ## Run locally
 
-To preview this Observable Framework app locally, use Node.js 18 or later and run the following commands from the repository root.
+With Node.js 22.22.2 (22.x) or Node.js 24.15.0 or later:
 
 ```sh
 npm ci
