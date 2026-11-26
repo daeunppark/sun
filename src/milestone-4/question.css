@@ -1,0 +1,63 @@
+@import "observablehq:default.css";
+@import "observablehq:theme-air.css" (prefers-color-scheme: light);
+@import "observablehq:theme-near-midnight.css" (prefers-color-scheme: dark);
+
+/* Shared presentation for all research questions. */
+#observablehq-main { max-width: 1040px; --sun-accent: #2378a4; }
+#observablehq-main > h1 { font-family: var(--sans-serif); letter-spacing: -0.035em; }
+#observablehq-main > h2 {
+  font: 600 1.25rem/1.4 var(--sans-serif);
+  border-top: 1px solid var(--theme-foreground-faintest);
+  padding-top: 1.25rem;
+  margin-top: 2.5rem;
+}
+.question-kicker {
+  color: var(--theme-foreground-muted);
+  font: 600 0.75rem/1.5 var(--sans-serif);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+.question-prompt {
+  font-size: 1.35rem;
+  line-height: 1.45;
+  max-width: 48rem;
+  border-left: 3px solid var(--sun-accent);
+  padding-left: 1rem;
+}
+.question-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 2rem; }
+.question-nav a {
+  font: 600 0.8rem/1.4 var(--sans-serif);
+  border: 1px solid var(--theme-foreground-faintest);
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.4rem;
+  text-decoration: none;
+}
+.question-nav a[aria-current="page"] { background: var(--sun-accent); color: white; border-color: var(--sun-accent); }
+.question-nav a:hover { text-decoration: underline; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--sun-accent); outline-offset: 3px; }
+#observablehq-main .question-chart {
+  max-width: none;
+  margin: 1.25rem 0;
+  padding: clamp(0.5rem, 2vw, 1.25rem);
+  border: 1px solid var(--theme-foreground-faintest);
+  border-radius: 0.75rem;
+  background: var(--theme-background-alt);
+  overflow-x: auto;
+}
+/* Scroll charts within their cards on phones, preserving readable axis labels. */
+.question-chart svg[viewBox] { min-width: 560px; width: 100%; }
+.question-answer {
+  max-width: 48rem;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--sun-accent);
+  background: var(--theme-background-alt);
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+.question-footer { margin-top: 2rem; font: 0.9rem/1.6 var(--sans-serif); }
+#observablehq-main details { margin: 1rem 0; }
+#observablehq-main details summary { cursor: pointer; font: 600 0.9rem/1.6 var(--sans-serif); }
+@media (max-width: 480px) {
+  .question-prompt { font-size: 1.15rem; }
+  .question-nav { gap: 0.35rem; }
+}

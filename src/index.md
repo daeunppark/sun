@@ -4,6 +4,12 @@ title: Team SUN
 
 <h1><a href="https://brightspace.nyu.edu/d2l/home/625960" title="Information Visualization">Information Visualization</a> · Fall 2026</h1>
 
+## Do similar average temperatures hide different weather extremes?
+
+Explore six pairs of weather stations with similar long-term means to see how daily distributions, seasons, extreme events, and variability differ.
+
+**[Open the Milestone 4 project →](./milestone-4)** · [Data & Methods](./milestone-3/data-methods)
+
 ## Team Members
 
 - **Daeun Park** · [dp4488@nyu.edu](mailto:dp4488@nyu.edu)
@@ -14,7 +20,7 @@ title: Team SUN
 
 This project uses daily observations from NOAA’s [Global Surface Summary of the Day (GSOD) archive](https://www.ncei.noaa.gov/data/global-summary-of-the-day/access/), organized by year. More information about the dataset is available on [Data.gov](https://catalog.data.gov/dataset/global-surface-summary-of-the-day-gsod).
 
-For Milestone 3, we use daily records from 12 weather stations from 1973 through 2024. We group the stations into six pairs whose long-term mean temperatures differ by at most 2 °F, then compare their daily temperature distributions, seasonal patterns, extremes, and changes over time.
+For Milestone 3, we use daily records from 12 weather stations from 1973 through 2024. We group the stations into six pairs whose long-term mean temperatures differ by less than 0.5 °F, then compare their daily temperature distributions, seasonal patterns, extremes, and changes over time.
 
 See [Milestone 3 Data & Methods](./milestone-3/data-methods) for the merged dataset, station IDs and coverage, missing-data rules, and the calculation methods and summary tables for Q1–Q6.
 
