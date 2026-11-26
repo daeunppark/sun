@@ -30,6 +30,8 @@ Download ${html`<a download="gsod_all_12_stations_1973_2024.csv" href="${await F
 
 ## Station pairs and coverage
 
+**Observation period: January 1, 1973 – December 31, 2024.**
+
 For each station, we weighted each valid daily mean temperature (`TEMP`) equally from January 1, 1973, through December 31, 2024. A pair met the matching rule if its two long-term means differed by at most **2 °F**. All six pairs met the rule, with gaps from **0.1101 to 0.4656 °F**. The gap is shown on both rows for each pair.
 
 Coverage is recorded days divided by the **18,993 calendar days** in the common period. Six stations had complete daily records. Bole International (Addis Ababa) had the lowest coverage, with **13,114 recorded days (69.0%)** and **5,879 days without a record**. Its paired Atlanta station had records on all 18,993 days. Each mean uses the valid observations available for that station within the common period.
@@ -55,6 +57,8 @@ Inputs.table(baselines.map(station => ({
 ```
 
 ## Missing observations and aggregation
+
+**Observation period: January 1, 1973 – December 31, 2024.**
 
 Blank or non-finite values and the NOAA missing-value codes `999.9` and `9999.9` are excluded independently for daily maximum (`MAX`), daily minimum (`MIN`), and daily mean temperature (`TEMP`). A date can contribute to one measure even if another field is missing. Absent days count dates with no station record.
 
@@ -84,8 +88,9 @@ The matching rule above uses the long-term mean. We compare how temperatures var
 ### Chart scales
 
 - **Q1 and Q2** use a fixed Fahrenheit scale across all six pairs. Q2 keeps January through December in calendar order for both hemispheres.
-- **Q3** uses one day-count scale for both thresholds within each pair. The axis range varies by pair.
-- **Q4** plots both stations on the same date and Fahrenheit axes for the chosen time window. **Q5 and Q6** share a calendar-year axis and a vertical scale within each selected pair.
+- **Q3** uses one shared day-count scale across all pairs and both thresholds.
+- **Q4** uses the same date window and Fahrenheit scale across all six pairs; its time-window and averaging controls update every subplot together. **Q5 and Q6** use common calendar-year axes and shared vertical scales across pairs.
+- Each question offers an **All pairs** view and individual-pair views. Q1–Q6 retain the shared scales when switching between these views. The separate Visualization Overview displays one selected pair across questions.
 
 See [Milestone 2](../milestone-2) for the original dataset documentation. The sections below describe how each question’s summary tables were generated.
 
@@ -104,6 +109,8 @@ For each station, we counted the valid days and calculated the 25th percentile, 
 [Python script for Q1](https://github.com/daeunppark/sun/blob/main/scripts/summarize-temperatures.py#L77-L95)
 
 #### Final table
+
+**Observation period: January 1, 1973 – December 31, 2024.**
 
 ```js
 const q1Data = await FileAttachment("../data/q1-temperature-distributions.csv").csv({typed: true});
@@ -142,7 +149,11 @@ We started with ${html`<a download="gsod_all_12_stations_1973_2024.csv" href="${
 
 #### Final tables
 
+**Observation period: January 1, 1973 – December 31, 2024.**
+
 ##### Monthly temperatures
+
+**Observation period: January 1, 1973 – December 31, 2024.**
 
 ```js
 const q2Monthly = await FileAttachment("../data/q2-monthly-temperatures.csv").csv({typed: true});
@@ -165,6 +176,8 @@ display(Inputs.table(q2Monthly, {
 Download ${html`<a download="q2-monthly-temperatures.csv" href="${q2MonthlyDownloadUrl}">q2-monthly-temperatures.csv</a>`}
 
 ##### Station and pair summary
+
+**Observation period: January 1, 1973 – December 31, 2024.**
 
 ```js
 const q2Baselines = await FileAttachment("../data/q2-pair-baselines.csv").csv({typed: true});
@@ -191,6 +204,8 @@ Download ${html`<a download="q2-pair-baselines.csv" href="${q2BaselinesDownloadU
 
 #### Methodology & Data Transformations
 
+**Observation period: January 1, 1973 – December 31, 2024.**
+
 To evaluate how frequently each location experiences severe thermal stress, we analyzed daily temperature bounds from the merged 12-station NOAA GSOD dataset spanning 1973 through 2024 (${html`<a download="gsod_all_12_stations_1973_2024.csv" href="${await FileAttachment("../data/gsod_all_12_stations_1973_2024.csv").url()}">gsod_all_12_stations_1973_2024.csv</a>`}). Regenerate the table with `npm run export:q3`.
 
 The transformation pipeline performs the following steps:
@@ -208,6 +223,8 @@ The transformation pipeline performs the following steps:
 [JavaScript for extreme temperature counts](https://github.com/daeunppark/sun/blob/main/scripts/export-q3-extremes.js)
 
 #### Sample data table
+
+**Observation period: January 1, 1973 – December 31, 2024.**
 
 ```js
 const extremes = await FileAttachment("../data/q3-extreme-temperatures.csv").csv({typed: true});
@@ -253,6 +270,8 @@ Extremely hot days are defined as days where daily maximum temperature exceeds 9
 
 #### Methodology & Data Transformations
 
+**Observation period: January 1, 1973 – December 31, 2024.**
+
 To assess the duration, persistence, and recovery characteristics of extreme events, we analyzed multi-day spells of extreme temperatures across stations. Regenerate the tables with `npm run export:q4`.
 
 The transformation pipeline performs the following steps:
@@ -281,12 +300,16 @@ The transformation pipeline performs the following steps:
 
 #### Sample data tables
 
+**Observation period: January 1, 1973 – December 31, 2024.**
+
 ```js
 const spellSummary = await FileAttachment("../data/q4-spell-summary.csv").csv({typed: true});
 const extremeSpells = await FileAttachment("../data/q4-extreme-spells.csv").csv({typed: true});
 ```
 
 ##### Station Spell Summary
+
+**Observation period: January 1, 1973 – December 31, 2024.**
 
 ```js
 display(Inputs.table(spellSummary, {
@@ -321,6 +344,8 @@ Download ${html`<a download="q4-spell-summary.csv" href="${await FileAttachment(
 An extreme heat spell is defined as consecutive days with daily maximum temperature reaching or exceeding 90 °F (`MAX ≥ 90°F`). An extreme cold spell is defined as consecutive days with daily minimum temperature falling to or below -10 °F (`MIN ≤ -10°F`). Recovery measures the days until daily temperature returns to within 2 °F of the pre-spell 7-day baseline.
 
 ##### Individual Extreme Spells
+
+**Observation period: January 1, 1973 – December 31, 2024.**
 
 ```js
 display(Inputs.table(extremeSpells, {
@@ -380,6 +405,8 @@ The Q5 page groups these daily values by station and calendar year. For each sta
 
 #### Final table
 
+**Observation period: January 1, 1973 – December 31, 2024.**
+
 ```js
 const q5Headers = {
   pair_id: "Pair",
@@ -419,6 +446,8 @@ The Q6 page compares the two tables. For each station and day where both values 
 [Python script for the 15-day averages](https://github.com/daeunppark/sun/blob/main/scripts/summarize-temperatures.py#L67-L74) · [JavaScript for the yearly values](https://github.com/daeunppark/sun/blob/main/src/components/fluctuation-figure.js#L9-L31)
 
 #### Final table
+
+**Observation period: January 1, 1973 – December 31, 2024.**
 
 ```js
 const q6Headers = {

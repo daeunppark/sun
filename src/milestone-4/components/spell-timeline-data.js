@@ -31,7 +31,9 @@ function getBucketDate(date, window) {
     case "month":
       return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1));
     case "season":
-      return new Date(Date.UTC(d.getUTCFullYear(), Math.floor(d.getUTCMonth() / 3) * 3, 1));
+      return new Date(
+        Date.UTC(d.getUTCFullYear(), Math.floor(d.getUTCMonth() / 3) * 3, 1),
+      );
     case "year":
       return new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
     default:
@@ -41,7 +43,7 @@ function getBucketDate(date, window) {
 
 function aggregate(rows, window) {
   const grouped = new Map();
-  rows.forEach(d => {
+  rows.forEach((d) => {
     const dt = parseUtcDate(d.DATE);
     if (!dt || isNaN(+dt)) return;
     const bucket = +getBucketDate(dt, window);
@@ -65,23 +67,23 @@ export function spellTimelineData(
   const windowStart = new Date(Date.UTC(startYear, 0, 1));
   const windowEnd = new Date(Date.UTC(startYear, Math.round(displaySpan * 12), 1));
 
-  const windowDaily = dailyTemps.filter(d => {
+  const windowDaily = dailyTemps.filter((d) => {
     if (String(d.PAIR_ID) !== pairId) return false;
     const t = parseUtcDate(d.DATE);
     return t >= windowStart && t < windowEnd;
   });
 
-  const stationNames = new Map(selectedSummary.map(d => [d.STATION_ROLE, d.STATION]));
-  const series = ["Station A", "Station B"].map(role => ({
+  const stationNames = new Map(selectedSummary.map((d) => [d.STATION_ROLE, d.STATION]));
+  const series = ["Station A", "Station B"].map((role) => ({
     role,
     station: stationNames.get(role) || role,
     values: aggregate(
-      windowDaily.filter(d => d.STATION_ROLE === role),
+      windowDaily.filter((d) => d.STATION_ROLE === role),
       averagingWindow,
     ),
   }));
 
-  const spellsForWindow = selectedSpells.map(d => ({
+  const spellsForWindow = selectedSpells.map((d) => ({
     station: d.STATION,
     start: parseUtcDate(d.START_DATE),
     end: parseUtcDate(d.END_DATE),

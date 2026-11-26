@@ -2,27 +2,19 @@ export default {
   title: "Team SUN",
   root: "src",
   sidebar: true,
+  head: `<style>
+    #observablehq-sidebar > ol:not(:first-child) > li > a {
+      font-weight: 700;
+      color: var(--theme-foreground);
+    }
+  </style>`,
   pages: [
-    {
-      name: "Milestone 4",
-      pages: [
-        {name: "Final project overview", path: "/milestone-4"},
-        {name: "Introduction", path: "/milestone-4/intro"},
-        {name: "Data & Methods", path: "/milestone-4/data-methods"},
-        {name: "Visualization Overview", path: "/milestone-4/visualization-overview"},
-        {name: "Q1: Temperature Distributions", path: "/milestone-4/q1"},
-        {name: "Q2: Seasonal Patterns", path: "/milestone-4/q2"},
-        {name: "Q3: Extreme Frequency", path: "/milestone-4/q3"},
-        {name: "Q4: Extreme Duration", path: "/milestone-4/q4"},
-        {name: "Q5: Extreme Trends", path: "/milestone-4/q5"},
-        {name: "Q6: Temperature Fluctuations", path: "/milestone-4/q6"},
-        {name: "AI Disclosure", path: "/milestone-4/ai-use"},
-      ],
-    },
     {name: "Milestone 1", path: "/milestone-1"},
     {name: "Milestone 2", path: "/milestone-2"},
     {
       name: "Milestone 3",
+      collapsible: true,
+      open: false,
       pages: [
         {name: "Intro", path: "/milestone-3/intro"},
         {name: "Data & Methods", path: "/milestone-3/data-methods"},
@@ -34,6 +26,21 @@ export default {
         {name: "Q5: Extreme Trends", path: "/milestone-3/q5"},
         {name: "Q6: Temperature Fluctuations", path: "/milestone-3/q6"},
         {name: "AI Disclosure", path: "/milestone-3/ai-use"},
+      ],
+    },
+    {
+      name: "Milestone 4",
+      pages: [
+        {name: "Introduction", path: "/milestone-4/intro"},
+        {name: "Data & Methods", path: "/milestone-4/data-methods"},
+        {name: "Visualization Overview", path: "/milestone-4/visualization-overview"},
+        {name: "Q1: Temperature Distributions", path: "/milestone-4/q1"},
+        {name: "Q2: Seasonal Patterns", path: "/milestone-4/q2"},
+        {name: "Q3: Extreme Frequency", path: "/milestone-4/q3"},
+        {name: "Q4: Extreme Duration", path: "/milestone-4/q4"},
+        {name: "Q5: Extreme Trends", path: "/milestone-4/q5"},
+        {name: "Q6: Temperature Fluctuations", path: "/milestone-4/q6"},
+        {name: "AI Disclosure", path: "/milestone-4/ai-use"},
       ],
     },
   ],

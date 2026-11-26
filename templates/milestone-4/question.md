@@ -13,21 +13,13 @@ style: question.css
 
 Explain why the question matters and how it follows the previous question.
 
-<nav class="question-nav" aria-label="Research questions">
-<a href="./q1" title="Temperature distributions">Q1</a>
-<a href="./q2" title="Seasonal patterns">Q2</a>
-<a href="./q3" title="Extreme frequency">Q3</a>
-<a href="./q4" title="Extreme duration">Q4</a>
-<a href="./q5" title="Extreme trends">Q5</a>
-<a href="./q6" title="Temperature fluctuations">Q6</a>
-</nav>
-
-<!-- Set aria-current="page" on this question's navigation link.
-     Import its chart, data, station-pair helpers, and source viewer here. -->
+<!-- Import its chart, data, station-pair helpers, and source viewer here. -->
 
 ## Explore the data
 
-<!-- Render labeled controls. Explain the marks, axes, units, thresholds,
+<!-- Offer "All pairs" plus individual pairs using pairSubplots and shared scales.
+     Pass xLabel, yLabel, and sharedLegend so repeated annotations appear once.
+     Render labeled controls. Explain the marks, axes, units, thresholds,
      colors, line patterns, and what each control changes. -->
 
 <div class="card question-chart">
@@ -36,27 +28,37 @@ Explain why the question matters and how it follows the previous question.
 
 ## What the visualization shows
 
-<!-- Specify whether findings describe the selection or the full record.
-     Cite numerical evidence from the committed data. Separate observations
-     from explanations; do not infer causes or significance from appearance. -->
+The findings below compare the full 1973–2024 record across pairs; the selector changes the chart above.
 
-## Answer
+- **Main finding:** Describe the main comparison with numerical evidence from the data.
 
-<div class="question-answer">Answer the question directly using the evidence above.</div>
+- **Supporting comparison:** Add a second comparison that helps explain the pattern.
 
-## Methods and limitations
+- **Additional observation:** Include another relevant finding when supported by the visualization.
 
-<!-- Explain aggregation, missing-data rules, axes, and uncertainty.
-     Link to this question's Data & Methods section and CSV downloads.
-     Describe any known incomplete or broken behavior honestly. -->
+<!-- Use a bold descriptive label followed by evidence for each bullet.
+     State whether the findings describe the selection or the full record.
+     Separate observations from explanations. -->
 
-## Source and credits
+## Key takeaways
 
-<!-- Render d3Source with the chart module; preserve the contributor's role
-     and link to ./ai-use. -->
+<div class="question-answer">
+<p><strong>What we found:</strong> Answer the specific question directly, using evidence from the visualization.</p>
+<p><strong>Why it matters:</strong> Explain how this finding supports or qualifies the main question. Distinguish direct evidence about extremes from supporting seasonal or variability comparisons.</p>
+</div>
+
+## Methods
+
+<!-- Link to this question's Data & Methods section and CSV downloads. -->
+
+## Source code
+
+<!-- Render d3Source with this question's chart module and shared dependencies.
+     Use a named renderChart function instead of long inline expressions.
+     Wrap JavaScript at 88 columns and put chained calls on separate lines. -->
 
 <div class="question-footer">
 
-[Previous question](./q1) · [All questions](../milestone-4) · [Next question](./q3)
+[Previous question](./q1) · [All questions](./intro#research-questions) · [Next question](./q3)
 
 </div>

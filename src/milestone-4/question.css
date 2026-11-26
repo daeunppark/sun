@@ -61,3 +61,41 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--sun-accent); o
   .question-prompt { font-size: 1.15rem; }
   .question-nav { gap: 0.35rem; }
 }
+
+.question-chart .pair-subplots svg[viewBox] { min-width: 0; }
+/* Shared subplot geometry and reserved header space keep plots aligned. */
+.pair-subplot {
+  box-sizing: border-box;
+  padding: 12px;
+  outline: 1px solid var(--theme-foreground-faintest);
+  border-radius: 6px;
+}
+.pair-subplots .sun-chart-title { min-height: 2.6em; }
+.pair-subplots .sun-chart-subtitle { min-height: 3em; }
+.pair-subplots .sun-chart-legend {
+  min-height: 44px;
+  align-content: flex-start;
+  align-items: center;
+}
+.pair-subplots .spell-legend { min-height: 80px; }
+
+.shared-y-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  text-align: center;
+  font: 12px var(--sans-serif);
+}
+.shared-x-label {
+  margin: 12px 0 0 32px;
+  text-align: center;
+  font: 12px var(--sans-serif);
+}
+.shared-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+  font: 12px var(--sans-serif);
+  margin-bottom: 16px;
+}
+.pair-comparison:has(.shared-x-label) .spell-legend { min-height: 44px; }

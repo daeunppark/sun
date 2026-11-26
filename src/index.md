@@ -8,7 +8,7 @@ title: Team SUN
 
 Explore six pairs of weather stations with similar long-term means to see how daily distributions, seasons, extreme events, and variability differ.
 
-**[Open the Milestone 4 project →](./milestone-4)** · [Data & Methods](./milestone-3/data-methods)
+**[Open the Milestone 4 project →](./milestone-4/intro)** · [Data & Methods](./milestone-3/data-methods)
 
 ## Team Members
 

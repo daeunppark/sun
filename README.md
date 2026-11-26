@@ -12,7 +12,7 @@ An Observable Framework app comparing daily and seasonal temperatures for six st
 
 - [Milestone 1](https://daeunppark.github.io/sun/milestone-1)
 - [Milestone 2](https://daeunppark.github.io/sun/milestone-2)
-- [Milestone 4: Final project](https://daeunppark.github.io/sun/milestone-4)
+- [Milestone 4: Final project](https://daeunppark.github.io/sun/milestone-4/intro)
 - [Milestone 3](https://daeunppark.github.io/sun/milestone-3)
 
 ## Run locally
@@ -24,13 +24,11 @@ npm ci
 npm run dev
 ```
 
-Open [the final project overview](http://localhost:3000/milestone-4), then choose Q1–Q6. Each page includes its D3 visualization, interpretation, answer, methods, and source code. Run `npm run build` to generate the static site in `dist/`.
+Open [the Milestone 4 introduction](http://localhost:3000/milestone-4/intro), then choose Q1–Q6. Each page includes its D3 visualization, interpretation, answer, methods, and source code. Run `npm run build` to generate the static site in `dist/`.
 
-Question pages follow [the shared template](templates/milestone-4/question.md) and use `src/milestone-4/question.css` for consistent layout and styling. Each of Q1–Q6 applies the same structure: research question and motivation, interactive D3 chart, description, direct answer, methods and limitations, and source and credits. The question-specific data and chart implementations are in `src/milestone-4/` and `src/milestone-4/components/`.
+Question pages follow [the shared template](templates/milestone-4/question.md) and use `src/milestone-4/question.css` for consistent layout and styling. Each of Q1–Q6 applies the same structure: research question and motivation, interactive D3 chart, description, direct answer, methods, and source code. Every question offers an All pairs view with shared scales and a single-pair view. The source viewer includes the chart module and its shared helpers.
 
-## Milestone 4 scope and limitations
-
-The final project overview connects the introduction, six research questions, methods, and disclosures. Q3 displays raw event counts; consult the documented rates when coverage differs. Q4 uses a more severe cold threshold than Q3. Q5 shows descriptive annual series without a fitted trend or significance test. Q6 uses the annual largest absolute departure from a centered 15-day average rather than raw day-to-day changes. Missing observations and coverage rules are documented on each question page and in Data & Methods.
+The question-specific data and chart implementations are in `src/milestone-4/` and `src/milestone-4/components/`.
 
 ## Dataset
 
@@ -42,7 +40,7 @@ This project uses daily observations from NOAA’s [Global Surface Summary of th
 
 ## AI Disclosure
 
-**Daeun Park** used OpenAI Codex (GPT-6.1 Sol) to help implement the Q1 and Q2 visualizations from her sketches and specifications, organize the Observable Framework app, and draft the methods and disclosure pages. Codex also helped refactor shared chart code, checked data consistency, and verified the local build. For the final polish, Codex helped standardize the six question pages, improve chart labels and accessibility, and clarify interpretations and limitations. Daeun supplied the visualization sketches and project materials and directed the implementation and revisions.
+**Daeun Park** used OpenAI Codex (GPT-6.1 Sol) to help implement the Q1 and Q2 visualizations from her sketches and specifications, organize the Observable Framework app, and draft the methods and disclosure pages. Codex also helped refactor shared chart code, checked data consistency, and verified the local build. For the final polish, Codex helped standardize the six question pages, improve chart labels and accessibility, and clarify interpretations. Daeun supplied the visualization sketches and project materials and directed the implementation and revisions.
 
 **Abrar Zaki** used OpenAI ChatGPT (GPT-6.1 Sol) for targeted help with preparing data for Q3 and Q4, wiring Q3’s station-pair selector to the chart, and implementing Q4’s timeline controls and spell shading. ChatGPT also helped adapt the JavaScript and Markdown to Observable Framework and troubleshoot integration issues. Abrar directed the Q3 and Q4 work and used ChatGPT for these specific implementation tasks.
 
