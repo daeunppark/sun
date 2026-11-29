@@ -12,8 +12,8 @@ An Observable Framework app comparing daily and seasonal temperatures for six st
 
 - [Milestone 1](https://daeunppark.github.io/sun/milestone-1)
 - [Milestone 2](https://daeunppark.github.io/sun/milestone-2)
-- [Milestone 4: Final project](https://daeunppark.github.io/sun/milestone-4/intro)
 - [Milestone 3](https://daeunppark.github.io/sun/milestone-3)
+- [Milestone 4](https://daeunppark.github.io/sun/milestone-4/intro)
 
 ## Run locally
 

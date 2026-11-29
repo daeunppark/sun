@@ -99,3 +99,34 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--sun-accent); o
   margin-bottom: 16px;
 }
 .pair-comparison:has(.shared-x-label) .spell-legend { min-height: 44px; }
+
+/* Keep all six pairs compact; expand the focused card above its neighbors. */
+#observablehq-main .question-chart:has(.pair-overview) { overflow: visible; }
+.pair-overview .pair-subplot {
+  position: relative;
+  background: var(--theme-background-alt);
+  transform-origin: var(--zoom-x, center) var(--zoom-y, top);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+.pair-overview .pair-subplot svg[viewBox] {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: clamp(150px, 22vh, 210px);
+}
+.pair-overview .sun-chart-legend { min-height: 0; }
+.pair-overview .pair-subplot:focus-visible {
+  outline: 3px solid var(--sun-accent);
+  outline-offset: 3px;
+}
+@media (min-width: 1001px) and (hover: hover) and (pointer: fine) {
+  .pair-overview .pair-subplot:hover,
+  .pair-overview .pair-subplot:focus-within {
+    z-index: 2;
+    transform: scale(2);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pair-overview .pair-subplot { transition: none; }
+}

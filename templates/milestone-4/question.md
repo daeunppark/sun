@@ -1,5 +1,6 @@
 ---
 style: question.css
+toc: false
 ---
 
 <!-- Copy to src/milestone-4/qN.md. Replace placeholders with the actual

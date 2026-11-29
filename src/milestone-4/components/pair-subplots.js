@@ -12,9 +12,9 @@ export function pairSubplots(
   const names = allPairs ? pairs : [selection];
   const axisSpace = allPairs && yLabel ? 32 : 0;
   const gridWidth = width - axisSpace;
-  const columns = names.length > 1 && width >= 760 ? 2 : 1;
+  const columns = names.length > 1 && width >= 760 ? 3 : width >= 560 && names.length > 1 ? 2 : 1;
   const panelWidth = Math.floor((gridWidth - (columns - 1) * 16) / columns);
-  const root = d3.create("div").attr("class", "pair-comparison");
+  const root = d3.create("div").attr("class", allPairs ? "pair-comparison pair-overview" : "pair-comparison");
   const layout = root
     .append("div")
     .style("display", "grid")
@@ -32,13 +32,16 @@ export function pairSubplots(
       .append("section")
       .attr("class", "pair-subplot")
       .attr("aria-label", name)
+      .attr("tabindex", allPairs ? 0 : null)
+      .style("--zoom-x", index % columns === 0 ? "left" : index % columns === columns - 1 ? "right" : "center")
+      .style("--zoom-y", index >= columns ? "bottom" : "top")
       .style("min-width", "0");
     panel
       .append("div")
       .style("font", "700 14px var(--sans-serif)")
       .style("margin-bottom", "12px")
       .text(name);
-    const chart = render(panelWidth - 24, name);
+    const chart = render(allPairs ? Math.max(panelWidth - 24, 640) : panelWidth - 24, name);
     if (allPairs) {
       const heading = chart.querySelector(".sun-chart-heading");
       if (index === 0 && heading) {
@@ -71,6 +74,7 @@ export function pairSubplots(
       }
     }
     panel.node().append(chart);
+
   }
   if (allPairs && xLabel) {
     root.append("div").attr("class", "shared-x-label").text(xLabel);
