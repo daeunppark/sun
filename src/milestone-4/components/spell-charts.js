@@ -156,6 +156,35 @@ export function spellTimelineChart(
         .attr("stroke-opacity", 0.08),
     );
 
+  // Threshold reference lines (90°F heat, -10°F cold)
+  const [domMin, domMax] = temperatureScale.domain();
+  [
+    { temp: 90, label: "90°F heat threshold", color: colors.heat },
+    { temp: -10, label: "−10°F cold threshold", color: colors.cold },
+  ].forEach(({ temp, label, color }) => {
+    if (temp < domMin || temp > domMax) return;
+    const yPos = temperatureScale(temp);
+    svg
+      .append("line")
+      .attr("x1", margin.left)
+      .attr("x2", width - margin.right)
+      .attr("y1", yPos)
+      .attr("y2", yPos)
+      .attr("stroke", color)
+      .attr("stroke-width", 1)
+      .attr("stroke-dasharray", "4,4")
+      .attr("stroke-opacity", 0.45);
+    svg
+      .append("text")
+      .attr("x", width - margin.right - 4)
+      .attr("y", yPos - 4)
+      .attr("text-anchor", "end")
+      .attr("fill", color)
+      .attr("fill-opacity", 0.7)
+      .style("font-size", "9.5px")
+      .text(label);
+  });
+
   // X axis
   svg
     .append("g")
