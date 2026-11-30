@@ -5,7 +5,12 @@ import { createLegend, legendItem } from "./chart-utils.js";
 import { chartSvg } from "./chart-svg.js";
 import { pairs } from "./station-pairs.js";
 
-export function extremesChart(width, rows, allRows = rows, { embedded = false } = {}) {
+export function extremesChart(
+  width,
+  rows,
+  allRows = rows,
+  { embedded = false, scaleMode = "universal" } = {},
+) {
   const isSinglePair = rows.length <= 2;
   const columns = isSinglePair || width < 680 ? 1 : 2;
   const pairGroups = Array.from(
@@ -139,8 +144,9 @@ export function extremesChart(width, rows, allRows = rows, { embedded = false } 
       .append("g")
       .attr("transform", `translate(${margin.left}, ${margin.top})`);
 
+    const targetRows = scaleMode === "relative" ? rows : allRows;
     const maxValue =
-      d3.max(allRows, (d) =>
+      d3.max(targetRows, (d) =>
         Math.max(
           Number(d.hot ?? d.HOT_DAYS ?? 0),
           Number(d.cold ?? d.COLD_NIGHTS ?? 0),
