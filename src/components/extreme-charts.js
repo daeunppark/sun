@@ -2,7 +2,14 @@ import * as d3 from "npm:d3";
 
 import { chartSvg } from "./chart-svg.js";
 
-export function extremesChart(width, rows) {
+export function extremesChart(width, rows, { scaleMode = "universal", allRows = rows } = {}) {
+  const universalMax =
+    d3.max(allRows, d =>
+      Math.max(
+        Number(d.hot ?? d.HOT_DAYS ?? 0),
+        Number(d.cold ?? d.COLD_NIGHTS ?? 0),
+      ),
+    ) || 1;
   const isSinglePair = rows.length <= 2;
   const columns = isSinglePair || width < 680 ? 1 : 2;
   const pairGroups = Array.from(
@@ -145,7 +152,8 @@ export function extremesChart(width, rows) {
 
     const chart = panel.append("g").attr("transform", `translate(${margin.left}, ${margin.top})`);
 
-    const maxValue = d3.max(bars, d => d.value) || 1;
+    const pairMax = d3.max(bars, d => d.value) || 1;
+    const maxValue = scaleMode === "relative" ? pairMax : universalMax;
     const dayCountScale = d3
       .scaleLinear()
       .domain([0, maxValue * 1.15])
