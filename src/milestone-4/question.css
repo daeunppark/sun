@@ -1,0 +1,132 @@
+@import "observablehq:default.css";
+@import "observablehq:theme-air.css" (prefers-color-scheme: light);
+@import "observablehq:theme-near-midnight.css" (prefers-color-scheme: dark);
+
+/* Shared presentation for all research questions. */
+#observablehq-main { max-width: 1040px; --sun-accent: #2378a4; }
+#observablehq-main > h1 { font-family: var(--sans-serif); letter-spacing: -0.035em; }
+#observablehq-main > h2 {
+  font: 600 1.25rem/1.4 var(--sans-serif);
+  border-top: 1px solid var(--theme-foreground-faintest);
+  padding-top: 1.25rem;
+  margin-top: 2.5rem;
+}
+.question-kicker {
+  color: var(--theme-foreground-muted);
+  font: 600 0.75rem/1.5 var(--sans-serif);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 0.75rem;
+}
+.question-prompt {
+  font-size: 1.35rem;
+  line-height: 1.45;
+  max-width: 48rem;
+  border-left: 3px solid var(--sun-accent);
+  padding-left: 1rem;
+}
+.question-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1.5rem 0 2rem; }
+.question-nav a {
+  font: 600 0.8rem/1.4 var(--sans-serif);
+  border: 1px solid var(--theme-foreground-faintest);
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.4rem;
+  text-decoration: none;
+}
+.question-nav a[aria-current="page"] { background: var(--sun-accent); color: white; border-color: var(--sun-accent); }
+.question-nav a:hover { text-decoration: underline; }
+a:focus-visible, summary:focus-visible { outline: 3px solid var(--sun-accent); outline-offset: 3px; }
+#observablehq-main .question-chart {
+  max-width: none;
+  margin: 1.25rem 0;
+  padding: clamp(0.5rem, 2vw, 1.25rem);
+  border: 1px solid var(--theme-foreground-faintest);
+  border-radius: 0.75rem;
+  background: var(--theme-background-alt);
+  overflow-x: auto;
+}
+/* Scroll charts within their cards on phones, preserving readable axis labels. */
+.question-chart svg[viewBox] { min-width: 560px; width: 100%; }
+.question-answer {
+  max-width: 48rem;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid var(--sun-accent);
+  background: var(--theme-background-alt);
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+.question-footer { margin-top: 2rem; font: 0.9rem/1.6 var(--sans-serif); }
+#observablehq-main details { margin: 1rem 0; }
+#observablehq-main details summary { cursor: pointer; font: 600 0.9rem/1.6 var(--sans-serif); }
+@media (max-width: 480px) {
+  .question-prompt { font-size: 1.15rem; }
+  .question-nav { gap: 0.35rem; }
+}
+
+.question-chart .pair-subplots svg[viewBox] { min-width: 0; }
+/* Shared subplot geometry and reserved header space keep plots aligned. */
+.pair-subplot {
+  box-sizing: border-box;
+  padding: 12px;
+  outline: 1px solid var(--theme-foreground-faintest);
+  border-radius: 6px;
+}
+.pair-subplots .sun-chart-title { min-height: 2.6em; }
+.pair-subplots .sun-chart-subtitle { min-height: 3em; }
+.pair-subplots .sun-chart-legend {
+  min-height: 44px;
+  align-content: flex-start;
+  align-items: center;
+}
+.pair-subplots .spell-legend { min-height: 80px; }
+
+.shared-y-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  text-align: center;
+  font: 12px var(--sans-serif);
+}
+.shared-x-label {
+  margin: 12px 0 0 32px;
+  text-align: center;
+  font: 12px var(--sans-serif);
+}
+.shared-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+  font: 12px var(--sans-serif);
+  margin-bottom: 16px;
+}
+.pair-comparison:has(.shared-x-label) .spell-legend { min-height: 44px; }
+
+/* Keep all six pairs compact; expand the focused card above its neighbors. */
+#observablehq-main .question-chart:has(.pair-overview) { overflow: visible; }
+.pair-overview .pair-subplot {
+  position: relative;
+  background: var(--theme-background-alt);
+  transform-origin: var(--zoom-x, center) var(--zoom-y, top);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+.pair-overview .pair-subplot svg[viewBox] {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: clamp(150px, 22vh, 210px);
+}
+.pair-overview .sun-chart-legend { min-height: 0; }
+.pair-overview .pair-subplot:focus-visible {
+  outline: 3px solid var(--sun-accent);
+  outline-offset: 3px;
+}
+@media (min-width: 1001px) and (hover: hover) and (pointer: fine) {
+  .pair-overview .pair-subplot:hover,
+  .pair-overview .pair-subplot:focus-within {
+    z-index: 2;
+    transform: scale(2);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pair-overview .pair-subplot { transition: none; }
+}
