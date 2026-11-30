@@ -24,12 +24,6 @@ npm ci
 npm run dev
 ```
 
-Open [the Milestone 4 introduction](http://localhost:3000/milestone-4/intro), then choose Q1–Q6. Each page includes its D3 visualization, interpretation, answer, methods, and source code. Run `npm run build` to generate the static site in `dist/`.
-
-Question pages follow [the shared template](templates/milestone-4/question.md) and use `src/milestone-4/question.css` for consistent layout and styling. Each of Q1–Q6 applies the same structure: research question and motivation, interactive D3 chart, description, direct answer, methods, and source code. Every question offers an All pairs view with shared scales and a single-pair view. The source viewer includes the chart module and its shared helpers.
-
-The question-specific data and chart implementations are in `src/milestone-4/` and `src/milestone-4/components/`.
-
 ## Dataset
 
 This project uses daily observations from NOAA’s [Global Surface Summary of the Day (GSOD) archive](https://www.ncei.noaa.gov/data/global-summary-of-the-day/access/), organized by year. More information about the dataset is available on [Data.gov](https://catalog.data.gov/dataset/global-surface-summary-of-the-day-gsod).
@@ -37,6 +31,10 @@ This project uses daily observations from NOAA’s [Global Surface Summary of th
 [Data & Methods](https://daeunppark.github.io/sun/milestone-4/data-methods) documents how we compiled the 12-station dataset, matched stations by long-term mean temperature, and checked daily coverage from 1973 through 2024. It also explains how we handled missing observations and defined extreme temperatures.
 
 [Question Methods & Data Tables](https://daeunppark.github.io/sun/milestone-4/data-methods#question-methods-and-data-tables) describes how we calculated each result and provides summary tables and CSV files for Q1–Q6.
+
+## Report
+
+[milestone-4-report.pdf](https://github.com/daeunppark/sun/blob/main/milestone-4-report.pdf "milestone-4-report.pdf")
 
 ## AI Disclosure
 
