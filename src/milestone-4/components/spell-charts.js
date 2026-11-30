@@ -76,11 +76,19 @@ export function spellTimelineChart(
   const temperatureExtent = temperatureDomain ?? d3.extent(plottedTemperatures);
   const yMin =
     temperatureExtent[0] !== undefined
-      ? Math.floor(Math.min(temperatureExtent[0], -10) / 5) * 5
+      ? Math.floor(
+          (temperatureDomain
+            ? Math.min(temperatureExtent[0], -10)
+            : temperatureExtent[0]) / 5,
+        ) * 5
       : 0;
   const yMax =
     temperatureExtent[1] !== undefined
-      ? Math.ceil(Math.max(temperatureExtent[1], 40) / 5) * 5
+      ? Math.ceil(
+          (temperatureDomain
+            ? Math.max(temperatureExtent[1], 40)
+            : temperatureExtent[1]) / 5,
+        ) * 5
       : 100;
 
   const temperatureScale = d3
