@@ -2,13 +2,32 @@ import * as d3 from "npm:d3";
 
 import { chartSvg } from "./chart-svg.js";
 
-export function extremesChart(width, rows, { scaleMode = "universal", allRows = rows } = {}) {
+export function extremesChart(
+  width,
+  rows,
+  { scaleMode = "universal", allRows = rows, metric = "count" } = {},
+) {
+  const isPercent = metric === "percent";
+  const getCount = (d, kind) =>
+    kind === "hot"
+      ? Number(d.hot ?? d.HOT_DAYS ?? 0)
+      : Number(d.cold ?? d.COLD_NIGHTS ?? 0);
+  const getValid = (d, kind) =>
+    kind === "hot"
+      ? Number(d.validMax ?? d.VALID_MAX_DAYS ?? 0)
+      : Number(d.validMin ?? d.VALID_MIN_DAYS ?? 0);
+  const getPercent = (d, kind) => {
+    const raw = kind === "hot" ? d.HOT_DAY_PERCENT : d.COLD_NIGHT_PERCENT;
+    if (raw != null && raw !== "" && !Number.isNaN(Number(raw))) return Number(raw);
+    const valid = getValid(d, kind);
+    return valid > 0 ? (getCount(d, kind) / valid) * 100 : 0;
+  };
+  const getMetricValue = (d, kind) =>
+    isPercent ? getPercent(d, kind) : getCount(d, kind);
+
   const universalMax =
     d3.max(allRows, d =>
-      Math.max(
-        Number(d.hot ?? d.HOT_DAYS ?? 0),
-        Number(d.cold ?? d.COLD_NIGHTS ?? 0),
-      ),
+      Math.max(getMetricValue(d, "hot"), getMetricValue(d, "cold")),
     ) || 1;
   const isSinglePair = rows.length <= 2;
   const columns = isSinglePair || width < 680 ? 1 : 2;
@@ -31,7 +50,7 @@ export function extremesChart(width, rows, { scaleMode = "universal", allRows = 
 
   const margin = {
     top: 48,
-    right: 32,
+    right: 42,
     bottom: 25,
     left: 45,
   };
@@ -135,17 +154,21 @@ export function extremesChart(width, rows, { scaleMode = "universal", allRows = 
           station: name,
           role,
           type: "Extremely hot days",
-          value: Number(station.hot ?? station.HOT_DAYS ?? 0),
+          count: getCount(station, "hot"),
+          percent: getPercent(station, "hot"),
+          value: getMetricValue(station, "hot"),
           color: hotColor,
-          valid: Number(station.validMax ?? station.VALID_MAX_DAYS ?? 0),
+          valid: getValid(station, "hot"),
         },
         {
           station: name,
           role,
           type: "Freezing nights",
-          value: Number(station.cold ?? station.COLD_NIGHTS ?? 0),
+          count: getCount(station, "cold"),
+          percent: getPercent(station, "cold"),
+          value: getMetricValue(station, "cold"),
           color: coldColor,
-          valid: Number(station.validMin ?? station.VALID_MIN_DAYS ?? 0),
+          valid: getValid(station, "cold"),
         },
       ];
     });
@@ -184,10 +207,12 @@ export function extremesChart(width, rows, { scaleMode = "universal", allRows = 
       );
 
     // X axis
+    const xAxis = d3.axisBottom(dayCountScale).ticks(4);
+    if (isPercent) xAxis.tickFormat(d => `${d}%`);
     chart
       .append("g")
       .attr("transform", `translate(0, ${insideHeight})`)
-      .call(d3.axisBottom(dayCountScale).ticks(4))
+      .call(xAxis)
       .call(g => g.select(".domain").remove())
       .call(g =>
         g
@@ -230,7 +255,11 @@ export function extremesChart(width, rows, { scaleMode = "universal", allRows = 
       .append("title")
       .text(
         d =>
-          `${d.station}\n${d.type}: ${d.value.toLocaleString()} days\nValid observations: ${d.valid.toLocaleString()}`,
+          `${d.station}\n${d.type}: ${
+            isPercent
+              ? `${d.percent.toFixed(2)}% (${d.count.toLocaleString()} days)`
+              : `${d.count.toLocaleString()} days (${d.percent.toFixed(2)}%)`
+          }\nValid observations: ${d.valid.toLocaleString()}`,
       );
 
     // Value labels
@@ -243,7 +272,7 @@ export function extremesChart(width, rows, { scaleMode = "universal", allRows = 
       .attr("fill", "currentColor")
       .attr("fill-opacity", 0.8)
       .style("font-size", "9px")
-      .text(d => d.value.toLocaleString());
+      .text(d => (isPercent ? `${d.value.toFixed(1)}%` : d.value.toLocaleString()));
 
     // Station name labels above their bars
     pair.stations.forEach(s => {

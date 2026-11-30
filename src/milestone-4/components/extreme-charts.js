@@ -9,8 +9,25 @@ export function extremesChart(
   width,
   rows,
   allRows = rows,
-  { embedded = false, scaleMode = "universal" } = {},
+  { embedded = false, scaleMode = "universal", metric = "count" } = {},
 ) {
+  const isPercent = metric === "percent";
+  const getCount = (d, kind) =>
+    kind === "hot"
+      ? Number(d.hot ?? d.HOT_DAYS ?? 0)
+      : Number(d.cold ?? d.COLD_NIGHTS ?? 0);
+  const getValid = (d, kind) =>
+    kind === "hot"
+      ? Number(d.validMax ?? d.VALID_MAX_DAYS ?? 0)
+      : Number(d.validMin ?? d.VALID_MIN_DAYS ?? 0);
+  const getPercent = (d, kind) => {
+    const raw = kind === "hot" ? d.HOT_DAY_PERCENT : d.COLD_NIGHT_PERCENT;
+    if (raw != null && raw !== "" && !Number.isNaN(Number(raw))) return Number(raw);
+    const valid = getValid(d, kind);
+    return valid > 0 ? (getCount(d, kind) / valid) * 100 : 0;
+  };
+  const getMetricValue = (d, kind) =>
+    isPercent ? getPercent(d, kind) : getCount(d, kind);
   const isSinglePair = rows.length <= 2;
   const columns = isSinglePair || width < 680 ? 1 : 2;
   const pairGroups = Array.from(
@@ -36,7 +53,7 @@ export function extremesChart(
 
   const margin = {
     top: embedded ? 28 : 58,
-    right: 32,
+    right: 42,
     bottom: 55,
     left: 45,
   };
@@ -114,7 +131,7 @@ export function extremesChart(
       .attr("text-anchor", "middle")
       .attr("fill", "currentColor")
       .attr("font-size", 11)
-      .text("Number of days / nights");
+      .text(isPercent ? "% of valid days / nights" : "Number of days / nights");
 
     const bars = pair.stations.flatMap((station) => {
       const name = (station.station || station.STATION || "").replace(/, USA?$/i, "");
@@ -125,17 +142,21 @@ export function extremesChart(
           station: name,
           role,
           type: "Extremely hot days",
-          value: Number(station.hot ?? station.HOT_DAYS ?? 0),
+          count: getCount(station, "hot"),
+          percent: getPercent(station, "hot"),
+          value: getMetricValue(station, "hot"),
           color: hotColor,
-          valid: Number(station.validMax ?? station.VALID_MAX_DAYS ?? 0),
+          valid: getValid(station, "hot"),
         },
         {
           station: name,
           role,
           type: "Freezing nights",
-          value: Number(station.cold ?? station.COLD_NIGHTS ?? 0),
+          count: getCount(station, "cold"),
+          percent: getPercent(station, "cold"),
+          value: getMetricValue(station, "cold"),
           color: coldColor,
-          valid: Number(station.validMin ?? station.VALID_MIN_DAYS ?? 0),
+          valid: getValid(station, "cold"),
         },
       ];
     });
@@ -147,10 +168,7 @@ export function extremesChart(
     const targetRows = scaleMode === "relative" ? rows : allRows;
     const maxValue =
       d3.max(targetRows, (d) =>
-        Math.max(
-          Number(d.hot ?? d.HOT_DAYS ?? 0),
-          Number(d.cold ?? d.COLD_NIGHTS ?? 0),
-        ),
+        Math.max(getMetricValue(d, "hot"), getMetricValue(d, "cold")),
       ) || 1;
     const dayCountScale = d3
       .scaleLinear()
@@ -186,10 +204,12 @@ export function extremesChart(
       );
 
     // X axis
+    const xAxis = d3.axisBottom(dayCountScale).ticks(4);
+    if (isPercent) xAxis.tickFormat((d) => `${d}%`);
     chart
       .append("g")
       .attr("transform", `translate(0, ${insideHeight})`)
-      .call(d3.axisBottom(dayCountScale).ticks(4))
+      .call(xAxis)
       .call((g) => g.select(".domain").remove())
       .call((g) =>
         g
@@ -235,7 +255,11 @@ export function extremesChart(
       .text((d) =>
         [
           d.station,
-          `${d.type}: ${d.value.toLocaleString()} days`,
+          `${d.type}: ${
+            isPercent
+              ? `${d.percent.toFixed(2)}% (${d.count.toLocaleString()} days)`
+              : `${d.count.toLocaleString()} days (${d.percent.toFixed(2)}%)`
+          }`,
           `Valid observations: ${d.valid.toLocaleString()}`,
         ].join("\n"),
       );
@@ -250,7 +274,7 @@ export function extremesChart(
       .attr("fill", "currentColor")
       .attr("fill-opacity", 0.8)
       .style("font-size", "9px")
-      .text((d) => d.value.toLocaleString());
+      .text((d) => (isPercent ? `${d.value.toFixed(1)}%` : d.value.toLocaleString()));
 
     // Station name labels above their bars
     pair.stations.forEach((s) => {
