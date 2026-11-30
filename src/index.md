@@ -22,6 +22,6 @@ See [Milestone 3 Data & Methods](./milestone-3/data-methods) for the merged data
 
 - **Daeun Park** — OpenAI Codex (GPT-6.1 Sol) for Q1–Q2 visualization review and project-wide support with Observable Framework, documentation, and build verification.
 - **Abrar Zaki** — OpenAI ChatGPT (GPT-6.1 Sol) for Q3–Q4 data preparation and interactive chart features.
-- **Steven Tin Sui Luo** — Anthropic Claude Code (Claude Fable 5.2) for Q5–Q6 data processing and D3 chart implementation.
+- **Steven Tin Sui Luo** — Anthropic Claude Code (Claude Opus 5.5) for Q5–Q6 data processing and D3 chart implementation.
 
 See [Milestone 3 AI Disclosure](./milestone-3/ai-use) for each contributor’s role and the scope of AI assistance.
