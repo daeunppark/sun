@@ -7,21 +7,39 @@ export function pairSubplots(
   width,
   selection,
   render,
-  { xLabel = "", yLabel = "", sharedLegend = [] } = {},
+  { xLabel = "", yLabel = "", sharedLegend = [], tldr = null } = {},
 ) {
   const allPairs = selection === "All pairs";
-  const names = allPairs ? pairs : [selection];
-  const axisSpace = allPairs && yLabel ? 32 : 0;
+  const isTldr = selection === "TLDR" && tldr?.pairs?.length;
+  const isMulti = allPairs || isTldr;
+  const names = isTldr ? tldr.pairs : allPairs ? pairs : [selection];
+  const axisSpace = isMulti && yLabel ? 32 : 0;
   const gridWidth = width - axisSpace;
-  const columns = names.length > 1 && width >= 760 ? 3 : width >= 560 && names.length > 1 ? 2 : 1;
+  const columns =
+    isTldr && names.length > 1 && width >= 560
+      ? Math.min(2, names.length)
+      : names.length > 1 && width >= 760
+        ? 3
+        : width >= 560 && names.length > 1
+          ? 2
+          : 1;
   const panelWidth = Math.floor((gridWidth - (columns - 1) * 16) / columns);
-  const root = d3.create("div").attr("class", allPairs ? "pair-comparison pair-overview" : "pair-comparison");
+  const root = d3
+    .create("div")
+    .attr(
+      "class",
+      isTldr
+        ? "pair-comparison pair-tldr"
+        : allPairs
+          ? "pair-comparison pair-overview"
+          : "pair-comparison",
+    );
   const layout = root
     .append("div")
     .style("display", "grid")
     .style("grid-template-columns", `${axisSpace}px minmax(0, 1fr)`);
   const axis = layout.append("div").attr("class", "shared-y-label");
-  if (allPairs) axis.text(yLabel);
+  if (isMulti) axis.text(yLabel);
   const grid = layout
     .append("div")
     .attr("class", "pair-subplots")
@@ -31,18 +49,21 @@ export function pairSubplots(
   for (const [index, name] of names.entries()) {
     const panel = grid
       .append("section")
-      .attr("class", "pair-subplot")
+      .attr("class", isTldr ? "pair-subplot pair-subplot-tldr" : "pair-subplot")
       .attr("aria-label", name)
       .style("--zoom-x", index % columns === 0 ? "left" : index % columns === columns - 1 ? "right" : "center")
       .style("--zoom-y", index >= columns ? "bottom" : "top")
       .style("min-width", "0");
-    panel
+    const header = panel.append("div").attr("class", "pair-subplot-header");
+    header
       .append("div")
       .style("font", "700 14px var(--sans-serif)")
-      .style("margin-bottom", "12px")
       .text(name);
+    if (isTldr && tldr?.badges?.[name]) {
+      header.append("span").attr("class", "tldr-badge").text(tldr.badges[name]);
+    }
     const chart = render(allPairs ? Math.max(panelWidth - 24, 640) : panelWidth - 24, name);
-    if (allPairs) {
+    if (isMulti) {
       const heading = chart.querySelector(".sun-chart-heading");
       if (index === 0 && heading) {
         const shared = heading.cloneNode(true);
@@ -78,7 +99,7 @@ export function pairSubplots(
     ));
 
   }
-  if (allPairs && xLabel) {
+  if (isMulti && xLabel) {
     root.append("div").attr("class", "shared-x-label").text(xLabel);
   }
   return root.node();
