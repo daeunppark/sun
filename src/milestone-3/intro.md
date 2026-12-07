@@ -1,5 +1,7 @@
 # Project Introduction
 
+[Milestone 3 repository version · M3](https://github.com/daeunppark/sun/tree/M3)
+
 **Team SUN (Team 7)** · Daeun Park, Abrar Zaki, and Steven Tin Sui Luo
 
 > **Anchor question** — *Do similar average temperatures hide different weather extremes?*

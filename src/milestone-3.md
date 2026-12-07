@@ -1,5 +1,7 @@
 # Milestone 3
 
+[Milestone 3 repository version · M3](https://github.com/daeunppark/sun/tree/M3)
+
 **Team SUN (Team 7)** · Daeun Park, Abrar Zaki, and Steven Tin Sui Luo
 
 Do similar average temperatures hide different extremes? We compare six weather station pairs using daily observations from 1973–2024. This comparison starts with daily distributions and seasonal cycles, then asks how often extremes occur, how long they last, and how they change over time.

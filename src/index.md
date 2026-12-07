@@ -14,9 +14,9 @@ title: Team SUN
 
 This project uses daily observations from NOAA’s [Global Surface Summary of the Day (GSOD) archive](https://www.ncei.noaa.gov/data/global-summary-of-the-day/access/), organized by year. More information about the dataset is available on [Data.gov](https://catalog.data.gov/dataset/global-surface-summary-of-the-day-gsod).
 
-For Milestone 3, we use daily records from 12 weather stations from 1973 through 2024. We group the stations into six pairs whose long-term mean temperatures differ by at most 2 °F, then compare their daily temperature distributions, seasonal patterns, extremes, and changes over time.
+We use daily records from 12 weather stations from 1973 through 2024. We group the stations into six pairs whose long-term mean temperatures differ by at most 2 °F, then compare their daily temperature distributions, seasonal patterns, extremes, and changes over time.
 
-See [Milestone 3 Data & Methods](./milestone-3/data-methods) for the merged dataset, station IDs and coverage, missing-data rules, and the calculation methods and summary tables for Q1–Q6.
+See [Data & Methods](./milestone-5/data-methods) for the merged dataset, station IDs and coverage, missing-data rules, and the calculation methods and summary tables for Q1–Q6.
 
 ## AI Disclosure
 
@@ -24,4 +24,4 @@ See [Milestone 3 Data & Methods](./milestone-3/data-methods) for the merged data
 - **Abrar Zaki** — OpenAI ChatGPT (GPT-6.1 Sol) for Q3–Q4 data preparation and interactive chart features.
 - **Steven Tin Sui Luo** — Anthropic Claude Code (Claude Opus 5.5) for Q5–Q6 data processing and D3 chart implementation.
 
-See [Milestone 3 AI Disclosure](./milestone-3/ai-use) for each contributor’s role and the scope of AI assistance.
+See [AI Disclosure](./milestone-5/ai-use) for each contributor’s role and the scope of AI assistance.

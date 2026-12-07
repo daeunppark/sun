@@ -1,12 +1,10 @@
 # Milestone 2
 
-${html`<a href="${await FileAttachment("./files/milestone-2-report.pdf").url()}">Open the original report (PDF)</a>`}
-
-[Read Milestone 2 feedback](./m2feedback)
-
-${html`<a href="${await FileAttachment("./files/Team7.M2.feedback.md.txt").url()}" download="Team7.M2.feedback.md">Download Team 7 feedback (Markdown)</a>`}
+[Milestone 2 repository version · M2](https://github.com/daeunppark/sun/tree/M2)
 
 ${html`<a href="${await FileAttachment("./files/milestone-2-dataset.zip").url()}" download="milestone-2-dataset.zip">Download the dataset (ZIP)</a>`}
+
+${html`<a href="${await FileAttachment("./files/Team7.M2.feedback.pdf").url()}">Team7 M2 feedback</a>`}
 
 ## Data Analysis & Sketches
 
@@ -20,9 +18,7 @@ Do similar average temperatures hide different extremes?
 
 ### Domain questions
 
-
 ### Common to all questions
-
 
 ### Station Selection
 
@@ -60,7 +56,6 @@ Stations were chosen to investigate the limitations of using mean temperature as
 
 ### Data Transformation
 
-
 Once the yearly files were downloaded, each station's 53 annual files were concatenated chronologically into a one station-level CSV file. These individual datasets were then merged into two core data files:
 
 - ${html`<a download="gsod_10_stations_1973_2025.csv" href="${await FileAttachment("./data/gsod_10_stations_1973_2025.csv").url()}">gsod_10_stations_1973_2025.csv</a>`}
@@ -82,7 +77,6 @@ The data itself was not transformed, left in the original NOAA units, with origi
     - Useful for keeping track of which station is which without needing to rely on station ID
 
 ### Data Table
-
 
 To create the sample dataset in ${html`<a download="gsod_all_12_stations_sample.csv" href="${await FileAttachment("./data/gsod_all_12_stations_sample.csv").url()}">gsod_all_12_stations_sample.csv</a>`}, we took a stratified sample of five rows per station across the 53-year period (at the 5%, 25%, 50%, 75%, and 95% points of each station's timeline). This produced a balanced, 60-row file that represents all 12 stations, capturing conditions across the whole timeframe
 

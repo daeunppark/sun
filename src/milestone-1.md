@@ -1,14 +1,12 @@
 # Milestone 1
 
-${html`<a href="${await FileAttachment("./files/milestone-1-proposal.pdf").url()}">Open the original proposal PDF</a>`}
+[Milestone 1 repository version · M1](https://github.com/daeunppark/sun/tree/M1)
 
-${html`<a href="${await FileAttachment("./files/Team7.M1.feedback.pdf").url()}">Open Team 7 feedback (PDF)</a>`}
+${html`<a href="${await FileAttachment("./files/Team7.M1.feedback.pdf").url()}">Team7 M1 feedback</a>`}
 
 ## Project Proposal
 
-
 ### 1. Group Details
-
 
 **Team members**
 
