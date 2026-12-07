@@ -9,7 +9,7 @@ export function extremesChart(
   width,
   rows,
   allRows = rows,
-  { embedded = false, scaleMode = "universal", metric = "count" } = {},
+  { embedded = false, scaleMode = "universal", metric = "percent" } = {},
 ) {
   const isPercent = metric === "percent";
   const getCount = (d, kind) =>
@@ -64,7 +64,10 @@ export function extremesChart(
   const hotColor = "#d95f45";
   const coldColor = "#2378a4";
 
-  const svg = chartSvg(width, height, "Total extreme-weather days, 1973–2024");
+  const subtitle = isPercent
+    ? "Share of valid observations, 1973–2024"
+    : "Total extreme-weather days, 1973–2024";
+  const svg = chartSvg(width, height, subtitle);
 
   const root = d3.create("div");
   const legend = createLegend(root);
@@ -301,6 +304,6 @@ export function extremesChart(
   return chartFrame(
     root.node(),
     "How Often Do Locations Experience Temperature Extremes?",
-    "Total extreme-weather days, 1973–2024",
+    subtitle,
   );
 }
