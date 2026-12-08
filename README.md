@@ -20,10 +20,6 @@ Milestones:
 
 M1 and M2 tags preserve the repository snapshots before their respective deadlines. Their reports and website pages were added to the cumulative repository in commit [`0230aab`](https://github.com/daeunppark/sun/commit/0230aabb96682aad0c9a271bbf8443def6daf778).
 
-## Poster
-
-[Download poster (PDF)](https://github.com/daeunppark/sun/raw/refs/heads/main/poster.pdf)
-
 ## Run locally
 
 With Node.js 22.22.2 (22.x) or Node.js 24.15.0 or later:
@@ -95,6 +91,10 @@ See [Data & Methods](https://daeunppark.github.io/sun/milestone-5/data-methods) 
 [Download final report (PDF)](https://github.com/daeunppark/sun/raw/refs/heads/main/final-report.pdf)
 
 Earlier version: [Milestone 4 report (PDF)](https://github.com/daeunppark/sun/raw/refs/heads/main/milestone-4-report.pdf)
+
+## Poster
+
+[Download poster (PDF)](https://github.com/daeunppark/sun/raw/refs/heads/main/poster.pdf)
 
 ## AI Disclosure
 
