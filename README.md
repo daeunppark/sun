@@ -20,6 +20,10 @@ Milestones:
 
 M1 and M2 tags preserve the repository snapshots before their respective deadlines. Their reports and website pages were added to the cumulative repository in commit [`0230aab`](https://github.com/daeunppark/sun/commit/0230aabb96682aad0c9a271bbf8443def6daf778).
 
+## Poster
+
+[Download poster (PDF)](https://github.com/daeunppark/sun/raw/refs/heads/main/poster.pdf) — 36 × 24 in, summarising Q1–Q6 with the Key Figures view of each chart.
+
 ## Run locally
 
 With Node.js 22.22.2 (22.x) or Node.js 24.15.0 or later:
