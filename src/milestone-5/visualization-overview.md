@@ -113,8 +113,10 @@ const pair = view(Inputs.select(pairs, {label: "Station pair"}));
 ```
 
 ```js
-const selected = rows => selectStationRows(rows, baselines, pair);
-const stations = selected(baselines);
+const selected = (rows, name) => selectStationRows(rows, baselines, name);
+function overviewFigures(question, width, draw) {
+  return draw(Math.max(width, 480), pair);
+}
 ```
 
 <div class="overview-charts">
@@ -123,7 +125,7 @@ const stations = selected(baselines);
 
 ## [Q1: Temperature Distributions](./q1)
 
-${chartPopup(resize(width => boxplot(Math.max(width, 480), selected(distributions), distributions)), "Q1: Temperature Distributions")}
+${chartPopup(resize(width => overviewFigures(1, width, (w, name) => boxplot(w, selected(distributions, name), distributions))), "Q1: Temperature Distributions")}
 
 </section>
 
@@ -131,7 +133,7 @@ ${chartPopup(resize(width => boxplot(Math.max(width, 480), selected(distribution
 
 ## [Q2: Seasonal Patterns](./q2)
 
-${chartPopup(resize(width => seasonalChart(Math.max(width, 480), selected(months), months)), "Q2: Seasonal Patterns")}
+${chartPopup(resize(width => overviewFigures(2, width, (w, name) => seasonalChart(w, selected(months, name), months))), "Q2: Seasonal Patterns")}
 
 </section>
 
@@ -139,7 +141,7 @@ ${chartPopup(resize(width => seasonalChart(Math.max(width, 480), selected(months
 
 ## [Q3: Extreme Frequency](./q3)
 
-${chartPopup(resize(width => extremesChart(Math.max(width, 480), selected(extremes))), "Q3: Extreme Frequency")}
+${chartPopup(resize(width => overviewFigures(3, width, (w, name) => extremesChart(w, selected(extremes, name)))), "Q3: Extreme Frequency")}
 
 </section>
 
@@ -168,14 +170,14 @@ const averagingWindow = Generators.input(averagingWindowInput);
 ```
 
 ```js
-const timeline = spellTimelineData(dailyTemps, selected(spellSummary), selected(extremeSpells), {
-  pairId: String(pairs.indexOf(pair) + 1), startYear, displaySpan, averagingWindow
-});
+const timelines = Object.fromEntries(pairs.map(name => [name, spellTimelineData(dailyTemps, selected(spellSummary, name), selected(extremeSpells, name), {
+  pairId: String(pairs.indexOf(name) + 1), startYear, displaySpan, averagingWindow
+})]));
 ```
 
 ```js
 // Update the chart without replacing the open popup or its controls.
-timelinePopup.updateChart(resize(width => spellTimelineChart(Math.max(width, 480), timeline)));
+timelinePopup.updateChart(resize(width => overviewFigures(4, width, (w, name) => spellTimelineChart(w, timelines[name]))));
 ```
 
 ${timelinePopup}
@@ -187,10 +189,10 @@ ${timelinePopup}
 ## [Q5: Extreme Trends](./q5)
 
 ```js
-const yearly = yearlyExtremes(daily, stations);
+const yearlyByPair = Object.fromEntries(pairs.map(name => [name, yearlyExtremes(daily, selected(baselines, name))]));
 ```
 
-${chartPopup(resize(width => yearlyExtremesFigure(Math.max(width, 480), yearly, stations)), "Q5: Extreme Trends")}
+${chartPopup(resize(width => overviewFigures(5, width, (w, name) => yearlyExtremesFigure(w, yearlyByPair[name], selected(baselines, name)))), "Q5: Extreme Trends")}
 
 </section>
 
@@ -198,7 +200,7 @@ ${chartPopup(resize(width => yearlyExtremesFigure(Math.max(width, 480), yearly, 
 
 ## [Q6: Temperature Fluctuations](./q6)
 
-${chartPopup(resize(width => fluctuationFigure(Math.max(width, 480), daily, smoothed, stations)), "Q6: Temperature Fluctuations")}
+${chartPopup(resize(width => overviewFigures(6, width, (w, name) => fluctuationFigure(w, daily, smoothed, selected(baselines, name)))), "Q6: Temperature Fluctuations")}
 
 </section>
 

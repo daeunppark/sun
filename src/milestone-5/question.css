@@ -170,7 +170,19 @@ a:focus-visible, summary:focus-visible { outline: 3px solid var(--sun-accent); o
   font: 600 11px/1.35 var(--sans-serif);
   text-align: right;
 }
-.pair-note-highlight { background: #fde047; color: #3f3100; }
+.pair-note-highlight {
+  padding: 0;
+  background: transparent;
+  color: #3f3100;
+}
+.pair-note-highlight > span {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #fde047;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  line-height: 1.9;
+}
 .pair-subplot-highlight { outline: 1.5px solid #facc15; }
 /* Compact subplots: less padding between each plot and its card. */
 .pair-compact .pair-subplot { padding: 6px 4px 2px; }
