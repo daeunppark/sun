@@ -86,9 +86,11 @@ See [Data & Methods](https://daeunppark.github.io/sun/milestone-5/data-methods) 
 
    Open the URL printed in the terminal. For a production build in `dist/`, run `npm run build`.
 
-## Report (TODO)
+## Report
 
-[Download report (PDF)](https://github.com/daeunppark/sun/raw/refs/heads/main/milestone-4-report.pdf)
+[Download final report (PDF)](https://github.com/daeunppark/sun/raw/refs/heads/main/final-report.pdf)
+
+Earlier version: [Milestone 4 report (PDF)](https://github.com/daeunppark/sun/raw/refs/heads/main/milestone-4-report.pdf)
 
 ## AI Disclosure
 
