@@ -20,8 +20,10 @@ See [Data & Methods](./milestone-5/data-methods) for the merged dataset, station
 
 ## AI Disclosure
 
-- **Daeun Park** — OpenAI Codex (GPT-6.1 Sol) for Q1–Q2 visualization review and project-wide support with Observable Framework, documentation, and build verification.
-- **Abrar Zaki** — OpenAI ChatGPT (GPT-6.1 Sol) for Q3–Q4 data preparation and interactive chart features.
-- **Steven Tin Sui Luo** — Anthropic Claude Code (Claude Opus 5.5) for Q5–Q6 data processing and D3 chart implementation.
+**Daeun Park** used OpenAI Codex (GPT-6.1 Sol) to help implement the Q1 and Q2 visualizations from her sketches and specifications, organize the Observable Framework app, and draft the methods and disclosure pages. Codex also helped refactor shared chart code, checked data consistency, and verified the local build. Daeun supplied the visualization sketches and project materials and directed the implementation and revisions.
+
+**Abrar Zaki** used OpenAI ChatGPT (GPT-6.1 Sol) for targeted help with preparing data for Q3 and Q4, wiring Q3’s station-pair selector to the chart, and implementing Q4’s timeline controls and spell shading. ChatGPT also helped adapt the JavaScript and Markdown to Observable Framework and troubleshoot integration issues. Abrar directed the Q3 and Q4 work and used ChatGPT for these specific implementation tasks.
+
+**Steven Tin Sui Luo** used Anthropic Claude Code (Claude Opus 5.5) to implement the data processing and D3 charts for Q5 and Q6. Steven supplied the detailed processing and chart specifications and wrote the Q5 and Q6 analyses himself. The content of this report was taken from the various parts of the Observable notebook, while Claude Code was used to aid the structuring of this report. He used a PowerPoint template and designed the structure of the poster manually. He also proposed the addition of “Key Figures” variants in the Observable site to render concise versions of the figures for the poster. Claude Code was used to transfer the content from the Observable site onto the poster.
 
 See [AI Disclosure](./milestone-5/ai-use) for each contributor’s role and the scope of AI assistance.
