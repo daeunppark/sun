@@ -16,7 +16,7 @@ Milestones:
 - [Milestone 2](https://daeunppark.github.io/sun/milestone-2) · [M2 tag](https://github.com/daeunppark/sun/tree/M2)
 - [Milestone 3](https://daeunppark.github.io/sun/milestone-3) · [M3 tag](https://github.com/daeunppark/sun/tree/M3)
 - [Milestone 4](https://daeunppark.github.io/sun/milestone-4/intro) · [M4 tag](https://github.com/daeunppark/sun/tree/M4)
-- [Milestone 5](https://daeunppark.github.io/sun/milestone-5/intro) · M5 tag (TODO)
+- [Milestone 5](https://daeunppark.github.io/sun/milestone-5/intro) · [M5 tag](https://github.com/daeunppark/sun/tree/M5)
 
 M1 and M2 tags preserve the repository snapshots before their respective deadlines. Their reports and website pages were added to the cumulative repository in commit [`0230aab`](https://github.com/daeunppark/sun/commit/0230aabb96682aad0c9a271bbf8443def6daf778).
 
