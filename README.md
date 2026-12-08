@@ -41,7 +41,12 @@ This project uses daily observations from NOAA’s [Global Surface Summary of th
 
 See [Data & Methods](https://daeunppark.github.io/sun/milestone-5/data-methods) for detailed preparation methods, missing-data rules, and calculations for Q1–Q6.
 
-1. **Prepare the raw data.** We combined the available annual NOAA GSOD files for 12 stations from 1973–2024, standardized columns, and added `PAIR_ID`, `PAIR_THEME`, and `STATION_ROLE`. Original units and missing-value flags were preserved for downstream cleaning. Both the [raw station files](src/files/noaa-gsod-12-stations-1973-2024.zip) and [merged dataset](src/data/gsod_all_12_stations_1973_2024.csv) are included. Use the merged dataset for the steps below; the initial download and merge script is not included (TODO).
+1. **Prepare the raw data.** The GSOD collection and collation pipeline lives under `src/data/gsod/scripts/` (see `src/data/gsod/README.md` for details):
+   - `python3 src/data/gsod/scripts/screen_stations.py` screens NOAA’s `isd-history.csv` catalog for continuous-coverage candidate stations.
+   - `python3 src/data/gsod/scripts/download_all_pairs.py` downloads the annual NOAA GSOD CSVs for the 12 selected stations and combines each station’s files.
+   - `python3 src/data/gsod/scripts/collate_all_csvs.py` harmonizes columns, preserves original units and missing-value flags (`999.9` / `9999.9`), and prepends `PAIR_ID`, `PAIR_THEME`, and `STATION_ROLE` into the collated dataset (`src/data/gsod/gsod_all_12_stations_1973_2025.csv`).
+
+   Both the [raw 1973–2024 station files](src/files/noaa-gsod-12-stations-1973-2024.zip) and the [1973–2024 merged dataset](src/data/gsod_all_12_stations_1973_2024.csv) used by the Q1–Q6 dashboard scripts are included in the repository; use the merged 1973–2024 dataset for the steps below.
 
 2. **Install dependencies.** Install Python 3 and Node.js 22.22.2 (22.x) or Node.js 24.15.0 or later. No additional Python packages are required. From the repository root, run:
 
