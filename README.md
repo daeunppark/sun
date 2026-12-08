@@ -88,7 +88,7 @@ See [Data & Methods](https://daeunppark.github.io/sun/milestone-5/data-methods) 
 
 ## Report
 
-[Download final report (PDF)](https://github.com/daeunppark/sun/raw/refs/heads/main/final-report.pdf) — the problem space, the six domain questions and their answers, the division of work, the AI disclosure, and project links.
+[Download final report (PDF)](https://github.com/daeunppark/sun/raw/refs/heads/main/final-report.pdf)
 
 Earlier version: [Milestone 4 report (PDF)](https://github.com/daeunppark/sun/raw/refs/heads/main/milestone-4-report.pdf)
 
