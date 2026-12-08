@@ -22,7 +22,7 @@ M1 and M2 tags preserve the repository snapshots before their respective deadlin
 
 ## Poster
 
-[Download poster (PDF)](https://github.com/daeunppark/sun/raw/refs/heads/main/poster.pdf) — 36 × 24 in, summarising Q1–Q6 with the Key Figures view of each chart.
+[Download poster (PDF)](https://github.com/daeunppark/sun/raw/refs/heads/main/poster.pdf)
 
 ## Run locally
 
