@@ -51,11 +51,35 @@ export function pairSubplots(
     panel.classed("pair-subplot-highlight", Boolean(note?.highlight));
     const header = panel.append("div").attr("class", "pair-subplot-header");
     header.append("div").style("font", "700 14px var(--sans-serif)").text(name);
-    if (note) {
-      header
+    if (note?.highlight) {
+      const label = header
         .append("div")
-        .attr("class", note.highlight ? "pair-note pair-note-highlight" : "pair-note")
-        .text(note.text);
+        .attr("class", "pair-note pair-note-highlight")
+        .append("span");
+      label.text(note.text);
+      const punctuation = note.text.search(/[:;：；—]/u);
+      const versus = /\s+vs\b/u.exec(note.text);
+      const separator = punctuation >= 0 ? punctuation + 1 : versus ? versus.index : -1;
+      if (separator >= 0) {
+        let lastWidth = -1;
+        const context = document.createElement("canvas").getContext("2d");
+        const observer = new ResizeObserver(() => {
+          const width = label.node().parentElement.getBoundingClientRect().width;
+          if (width <= 0 || Math.abs(width - lastWidth) < 0.5) return;
+          lastWidth = width;
+          context.font = getComputedStyle(label.node()).font;
+          const needsWrap = context.measureText(note.text).width + 16 > width;
+          label.text("");
+          if (needsWrap) {
+            label.node().append(document.createTextNode(note.text.slice(0, separator)));
+            label.append("br");
+            label.node().append(document.createTextNode(note.text.slice(separator).trim()));
+          } else {
+            label.text(note.text);
+          }
+        });
+        observer.observe(label.node().parentElement);
+      }
     }
     const chart = render(allPairs ? Math.max(panelWidth - 24, 640) : panelWidth - 24, name);
     if (allPairs) {
