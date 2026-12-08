@@ -39,50 +39,52 @@ This project uses daily observations from NOAA’s [Global Surface Summary of th
 
 ## Data processing pipeline
 
-See [Data & Methods](https://daeunppark.github.io/sun/milestone-5/data-methods) for detailed preparation methods, missing-data rules, and calculations for Q1–Q6.
+See [Data & Methods](https://daeunppark.github.io/sun/milestone-5/data-methods) for calculations and [README.md](src/data/gsod/README.md) for the raw-data workflow. Script links open source code; data links below download files.
 
-1. **Prepare the raw data.** The GSOD collection and collation pipeline lives under [scripts](src/data/gsod/scripts/) (see [README.md](src/data/gsod/README.md) for details):
-   - [screen_stations.py](src/data/gsod/scripts/screen_stations.py) screens NOAA’s [`isd-history.csv`](src/data/gsod/isd-history.csv) catalog for continuous-coverage candidate stations.
-   - [download_all_pairs.py](src/data/gsod/scripts/download_all_pairs.py) downloads the annual NOAA GSOD CSVs for the 12 selected stations and combines each station’s files.
-   - [collate_all_csvs.py](src/data/gsod/scripts/collate_all_csvs.py) harmonizes columns, preserves original units and missing-value flags (`999.9` / `9999.9`), and prepends `PAIR_ID`, `PAIR_THEME`, and `STATION_ROLE` into the collated dataset ([gsod_all_12_stations_1973_2025.csv](src/data/gsod/gsod_all_12_stations_1973_2025.csv)).
-
-   Both the [raw 1973–2024 station files](src/files/noaa-gsod-12-stations-1973-2024.zip) and the [1973–2024 merged dataset](src/data/gsod_all_12_stations_1973_2024.csv) used by the Q1–Q6 dashboard scripts are included in the repository; use the merged 1973–2024 dataset for the steps below.
-
-2. **Install dependencies.** Install Python 3 and Node.js 22.22.2 (22.x) or Node.js 24.15.0 or later. No additional Python packages are required. From the repository root, run:
+1. **Install dependencies.** Use Python 3 and Node.js 22.22.2 (22.x) or Node.js 24.15.0 or later. No additional Python packages are required. Run commands from the repository root:
 
    ```sh
    npm ci
    ```
 
-3. **Generate Q1–Q2 summaries and Q5–Q6 daily tables.**
+2. **Prepare the input data.** The collection [scripts](src/data/gsod/scripts/) cover 1973–2025:
+
+   | Script | Purpose |
+   | --- | --- |
+   | [screen_stations.py](src/data/gsod/scripts/screen_stations.py) | Evaluate candidate stations. The station catalog is provided as `isd-history.csv`. |
+   | [download_all_pairs.py](src/data/gsod/scripts/download_all_pairs.py) | Download annual NOAA files for the selected 12 stations and combine each station’s records. |
+   | [collate_all_csvs.py](src/data/gsod/scripts/collate_all_csvs.py) | Merge station records and add `PAIR_ID`, `PAIR_THEME`, and `STATION_ROLE`, preserving original units and missing-value flags. |
+
+   Available data downloads:
+
+   - [isd-history.csv](https://github.com/daeunppark/sun/raw/refs/heads/main/src/data/gsod/isd-history.csv) — station catalog.
+   - [gsod_all_12_stations_1973_2025.csv](https://github.com/daeunppark/sun/raw/refs/heads/main/src/data/gsod/gsod_all_12_stations_1973_2025.csv) — original collection output.
+   - [noaa-gsod-12-stations-1973-2024.zip](https://github.com/daeunppark/sun/raw/refs/heads/main/src/files/noaa-gsod-12-stations-1973-2024.zip) — raw annual files for the dashboard period.
+   - [gsod_all_12_stations_1973_2024.csv](https://github.com/daeunppark/sun/raw/refs/heads/main/src/data/gsod_all_12_stations_1973_2024.csv) — merged input used in the following steps; keep it in `src/data/`.
+
+   The dashboard uses the included 1973–2024 input, not the original 1973–2025 collection output.
+
+3. **Generate chart data.** These scripts overwrite nine generated CSV files in `src/data/`:
+
+   | Script | Output used by |
+   | --- | --- |
+   | [summarize-temperatures.py](scripts/summarize-temperatures.py) | Q1–Q2 summaries and Q5–Q6 daily tables |
+   | [export-q3-extremes.js](scripts/export-q3-extremes.js) | Q3 counts and percentages |
+   | [export-q4-spells.js](scripts/export-q4-spells.js) | Q4 spells, summaries, and timeline data |
 
    ```sh
    python3 scripts/summarize-temperatures.py src/data/gsod_all_12_stations_1973_2024.csv
-   ```
-
-4. **Generate Q3 extreme-temperature counts and percentages.**
-
-   ```sh
    npm run export:q3
-   ```
-
-5. **Generate Q4 extreme spells, summaries, and timeline data.**
-
-   ```sh
    npm run export:q4
    ```
 
-6. **Run the visualizations.** The processing scripts overwrite nine generated CSV files in `src/data/`. The chart code calculates Q5 yearly statistics and Q6 yearly largest deviations from the daily tables. Start the preview and open the URL printed in the terminal:
+4. **Preview or build the visualizations.**
 
    ```sh
    npm run dev
    ```
 
-   To generate the production site in `dist/`, run:
-
-   ```sh
-   npm run build
-   ```
+   Open the URL printed in the terminal. For a production build in `dist/`, run `npm run build`.
 
 ## Report (TODO)
 
