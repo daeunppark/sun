@@ -92,7 +92,7 @@ See [Data & Methods](https://daeunppark.github.io/sun/milestone-5/data-methods) 
 
 ## Poster
 
-[Download poster (PDF)](https://github.com/daeunppark/sun/raw/refs/heads/main/poster.pdf)
+[Download poster (PDF)](https://github.com/daeunppark/sun/blob/main/poster.pdf)
 
 ## AI Disclosure
 
